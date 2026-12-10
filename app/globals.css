@@ -6,7 +6,7 @@
   :root {
     /* ====== Site Theme ====== */
     /* 编辑排版衬线字体（标题用；无需加载网络字体） */
-    --font-serif: Georgia, 'Times New Roman', 'Playfair Display', serif;
+    /* --font-serif is provided by next/font (see app/layout.tsx) */
     --background: 210 40% 98%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;

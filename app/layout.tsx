@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Source_Sans_3, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./typography.css";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -114,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-US"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${display.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-brand-bg">
         <SiteHeader site={siteConfig} />
