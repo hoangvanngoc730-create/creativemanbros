@@ -1,36 +1,37 @@
 [
   {
-    "slug": "example-review-premium-product-x",
-    "title": "Example Review: Premium Product X Hands-On Test",
-    "date": "2026-01-15",
-    "category": "reviews",
+    "slug": "figma-vs-canva-which-to-learn",
+    "title": "Figma vs Canva: Which Design Tool Should You Actually Learn?",
+    "date": "2026-12-08",
+    "category": "design-tool-reviews",
     "tags": [
-      "review",
-      "example",
-      "template"
+      "figma",
+      "canva",
+      "design tools",
+      "comparison"
     ],
-    "author": "Editorial Team",
-    "featuredImage": "",
-    "excerpt": "A complete example review article demonstrating the template's frontmatter fields, rating badge, price display and pinned carousel placement.",
-    "content": "# Example Review: Premium Product X Hands-On Test\n\nThis is a **pinned example article**. Articles with `pinned: true` appear in the homepage hero carousel first. Copy this file, change the frontmatter values, and you have a new published article.\n\n## Why Trust Our Reviews\n\nOur testing process covers four dimensions:\n\n- **Performance** — lab-tested under standardized conditions\n- **Build quality** — 30-day continuous use assessment\n- **Value** — compared against 5 competitors in the same price bracket\n- **Support** — warranty and after-sales responsiveness\n\n> Tip: blockquotes, tables, and lists are all styled by the built-in typography system.\n\n## Spec Comparison\n\n| Parameter | Product X | Competitor A | Competitor B |\n|-----------|-----------|--------------|--------------|\n| Weight | 1.2 kg | 1.4 kg | 0.9 kg |\n| Battery life | 12 h | 10 h | 8 h |\n| Warranty | 2 years | 1 year | 2 years |\n| Price | $299 | $349 | $259 |\n\n## Who Should Buy It\n\n**Recommended for:** enthusiasts who need top-tier performance and don't mind paying a premium.\n\n**Skip it if:** you only use it occasionally — Competitor B offers 80% of the performance at a lower price.\n\n## Verdict\n\nProduct X earns its price with excellent performance and a two-year warranty. [Check current price here](https://example.com/affiliate-link) — this is where your affiliate link goes.\n\n*Rating: 4.7/5 — update the `rating` field in frontmatter to change the star badge.*",
-    "rating": 4.7,
-    "price": "$299",
+    "author": "The Bros, Creative Man Bros",
+    "featuredImage": "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwxfHxncmFwaGljJTIwZGVzaWduJTIwd29ya3NwYWNlfGVufDB8MHx8fDE3OTY5MTczNDR8MA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop",
+    "excerpt": "Figma and Canva solve different problems. This comparison matches each tool to real jobs — quick assets, brand systems, collaboration and career value.",
+    "content": "# Figma vs Canva: Which Design Tool Should You Actually Learn?\n\nAsk the internet and you'll get tribal answers. Ask two working designers and you'll get the useful one: *it depends on the job*. Here's the honest comparison from our studio.\n\n## What Each Tool Is Actually For\n\n**Canva** is a template engine with design guardrails. It exists so non-designers can produce clean, consistent output fast — social posts, presentations, quick flyers.\n\n**Figma** is a real design environment. It exists for building things from scratch — interfaces, brand systems, multi-page products — and for teams working on the same file at the same time.\n\n| Job | Reach for |\n|---|---|\n| 20 Instagram posts this week | Canva |\n| A brand's visual identity system | Figma |\n| A pitch deck tonight | Canva |\n| An app or website design | Figma |\n| Editing a photo + text overlay | Canva |\n| Design handoff to developers | Figma |\n\n## Where the Lines Have Blurred\n\nCanva added whiteboards and brand kits; Figma added slides and simplified its learning curve. But the centres of gravity haven't moved: Canva is still fastest for volume, Figma still deepest for systems.\n\n## Learning Curve Reality\n\nCanva is learnable in an afternoon — genuinely. Figma takes a weekend of tutorials to be functional, a month to be fluent. That gap is the whole decision for most people.\n\n## Career Value\n\nIf design is your job or your intended job: **Figma, no debate.** It's the industry default and the portfolio currency.\n\nIf design is a means to an end — marketing, small business, content: **Canva's ceiling is high enough**, and you'll reach it in hours, not months.\n\n## Our Verdict\n\nProfessionals: Figma for the work, Canva for the fast stuff — most studios run both. Everyone else: start in Canva, and the day you feel its guardrails as constraints, you've just discovered the moment Figma becomes worth learning.\n\n---\n\n*Cover photo: Photo by Emily Bernal on Unsplash*",
+    "rating": 4.5,
     "pinned": true
   },
   {
-    "slug": "example-buying-guide-first-product",
-    "title": "Example Buying Guide: How to Choose Your First Product",
-    "date": "2026-01-16",
-    "category": "guides",
+    "slug": "how-to-build-a-brand-style-guide",
+    "title": "How to Build a Brand Style Guide from Scratch",
+    "date": "2026-12-09",
+    "category": "branding-guides",
     "tags": [
-      "buying-guide",
-      "beginner",
-      "example"
+      "branding",
+      "style guide",
+      "identity",
+      "tutorial"
     ],
-    "author": "Editorial Team",
-    "featuredImage": "",
-    "excerpt": "A walkthrough of a standard buying guide structure: needs analysis, budget tiers, feature checklist, and final recommendations.",
-    "content": "# Example Buying Guide: How to Choose Your First Product\n\nBuying guides target readers early in the purchase funnel. A proven structure:\n\n## 1. Define Your Needs\n\nAnswer three questions before comparing anything:\n\n1. **What problem are you solving?** Write it down in one sentence.\n2. **How often will you use it?** Daily use justifies a higher budget.\n3. **What's your hard budget cap?** Include accessories and consumables.\n\n## 2. Know the Three Price Tiers\n\n- **Budget ($50–100):** reliable basics, fewer convenience features\n- **Mid-range ($100–300):** best value for most buyers\n- **Premium ($300+):** marginal gains, better build and support\n\n## 3. The Feature Checklist\n\nRate each candidate on the features that actually matter to you:\n\n| Feature | Must-have? | Product X | Product Y |\n|---------|-----------|-----------|-----------|\n| Fast charging | Yes | ✅ | ✅ |\n| App control | Nice to have | ✅ | ❌ |\n| Offline mode | Yes | ❌ | ✅ |\n\n## 4. Final Recommendation\n\nGive one clear pick per budget tier, then link to your full reviews:\n\n- Best overall: [Product X review](/article/example-review-premium-product-x)\n- Best budget: your pick here\n- Best premium: your pick here\n\n---\n\nDuplicate this file as a starting point for every new guide.",
+    "author": "The Bros, Creative Man Bros",
+    "featuredImage": "https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwyfHxncmFwaGljJTIwZGVzaWduJTIwd29ya3NwYWNlfGVufDB8MHx8fDE3OTY5MTczNDR8MA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop",
+    "excerpt": "A working brand style guide in one page: the four decisions it must lock down, the assets it must contain, and the trap that kills most first attempts.",
+    "content": "# How to Build a Brand Style Guide from Scratch\n\nA style guide isn't a design museum — it's an instruction manual that lets anyone produce on-brand work without calling you. Here's how we build them for small brands.\n\n## The Four Decisions a Guide Must Lock Down\n\n**1. Colour, with exact values.** Primary, secondary, neutrals — hex for screens, and note contrast pairs that pass accessibility. Six colours maximum. A brand with twenty brand colours has no brand colours.\n\n**2. Typography, as usage rules.** Not just fonts — rules: which weight for headlines, which for body, the minimum size for print, the line-height that makes it feel like you. Two families is plenty.\n\n**3. Logo territory.** Where the logo sits, how much clear space surrounds it, which versions exist (full, mark-only, mono) and the forbidden moves — stretching, recolouring, drop shadows.\n\n**4. Voice.** Three adjectives plus examples. \"Direct, warm, precise — we say 'we messed up', never 'an issue occurred.'\" Voice guides prevent the corporate-drift that quietly breaks brands.\n\n## The One-Page Test\n\nIf your guide can't work as a single page, it's a document, not a tool. Our standard one-pager:\n\n- Logo lockups + clear space diagram\n- Colour swatches with hex codes\n- Type specimen with the two families\n- Voice: three words, two example sentences\n- Six \"yes\" examples and two \"no\" examples\n\nThe do/don't examples earn their space — people copy patterns far more reliably than they follow rules.\n\n## The Trap That Kills First Guides\n\nOver-specification. Fifty pages of pixel rules that nobody opens. A guide earns authority through use, and use comes from brevity. Start with one page, grow it only when a real question repeats itself.\n\n## Maintenance\n\nAssign one owner. Review twice a year. Version it — \"Brand v2.1, updated March 2026\" — so the whole company can check they're holding the current truth.\n\nBuild the one-pager this week. The brand consistency you're chasing is an artefact problem, not a talent problem.\n\n---\n\n*Cover photo: Photo by Emily Bernal on Unsplash*",
     "pinned": false
   }
 ]

@@ -8,12 +8,17 @@ import { siteConfig } from "@/config/site.config";
 // Cloudflare Web Analytics: 在 CF Dashboard > Web Analytics 获取 token
 // 或直接在 CF 控制台注入脚本，无需代码改动
 
-// 主字体 - Inter
-const inter = Inter({
+const inter = Source_Sans_3({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+// 标题字体 - Newsreader
+const display = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 // 等宽字体 - 用于数据显示和代码
