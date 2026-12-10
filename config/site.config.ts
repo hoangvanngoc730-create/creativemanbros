@@ -34,3 +34,12 @@ export const siteConfig: SiteConfig = {
     },
   ],
 };
+
+
+/** 分类 slug → 展示名（文章卡片/标签等处避免直接显示 slug） */
+export function categoryName(slug: string): string {
+  const matched = siteConfig.categories.find(
+    (c) => c.slug.toLowerCase() === String(slug).toLowerCase()
+  );
+  return matched ? matched.name : String(slug);
+}
