@@ -1,0 +1,10 @@
+[
+  { "path": "/reviews/flappy-bird.html", "name": "Flappy Bird" },
+  { "path": "/reviews/pinball.html", "name": "Pinball" },
+  { "path": "/reviews/runner.html", "name": "Runner" },
+  { "path": "/reviews/speed-tap.html", "name": "Speed Tap" },
+  { "path": "/reviews/survive.html", "name": "Survive" },
+  { "path": "/reviews/tile-master.html", "name": "Tile Master" },
+  { "path": "/reviews/2048/", "name": "2048" },
+  { "path": "/reviews/tower-game/", "name": "Tower Blocks" }
+]

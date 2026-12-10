@@ -1,0 +1,266 @@
+﻿/**
+ * 统一字体系统与排版规范 - Site Template
+ * Typography System - All Inter Font Family
+ */
+
+/* ========== 字体变量 ========== */
+:root {
+  --font-display: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-code: var(--font-mono);
+}
+
+/* ========== 标准字体大小系统 ========== */
+
+/* H1 - 主标题 */
+.text-h1 {
+  font-family: var(--font-inter);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .text-h1 {
+    font-size: 36px;
+  }
+}
+
+/* H2 - 副标题 */
+.text-h2 {
+  font-family: var(--font-inter);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 768px) {
+  .text-h2 {
+    font-size: 32px;
+  }
+}
+
+/* H3 - 三级标题 */
+.text-h3 {
+  font-family: var(--font-inter);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .text-h3 {
+    font-size: 28px;
+  }
+}
+
+/* H4 - 四级标题 */
+.text-h4 {
+  font-family: var(--font-inter);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .text-h4 {
+    font-size: 24px;
+  }
+}
+
+/* H5 - 五级标题 */
+.text-h5 {
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* H6 - 六级标题 */
+.text-h6 {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* ========== 正文标准 ========== */
+
+/* 标准正文 - 18px, 行高1.6 */
+.text-body {
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+}
+
+/* 紧凑正文 - 18px, 行高1.5 */
+.text-body-compact {
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+}
+
+/* 宽松正文 - 18px, 行高1.8 */
+.text-body-relaxed {
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+}
+
+/* 小号正文 - 16px */
+.text-body-small {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin-bottom: 16px;
+}
+
+/* ========== 特殊用途 ========== */
+
+/* Display - 超大标题（Hero区域） */
+.text-display {
+  font-family: var(--font-inter);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .text-display {
+    font-size: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-display {
+    font-size: 64px;
+  }
+}
+
+/* Headline - Section标题 */
+.text-headline {
+  font-family: var(--font-inter);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .text-headline {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-headline {
+    font-size: 48px;
+  }
+}
+
+/* Title - 卡片标题、文章标题 */
+.text-title {
+  font-family: var(--font-inter);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .text-title {
+    font-size: 24px;
+  }
+}
+
+/* Subtitle - 副标题、描述 */
+.text-subtitle {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@media (min-width: 768px) {
+  .text-subtitle {
+    font-size: 18px;
+  }
+}
+
+/* Caption - 小标题、标签 */
+.text-caption {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Overline - 装饰性小标题 */
+.text-overline {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========== 导航和按钮 ========== */
+
+/* 导航字体 */
+.nav-link {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 按钮字体 */
+.btn-text {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 元数据字体 */
+.meta-text {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* 代码/数据字体 */
+.code-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}

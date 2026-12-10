@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "example-review-premium-product-x",
+    "title": "Example Review: Premium Product X Hands-On Test",
+    "date": "2026-01-15",
+    "category": "reviews",
+    "tags": [
+      "review",
+      "example",
+      "template"
+    ],
+    "author": "Editorial Team",
+    "featuredImage": "",
+    "excerpt": "A complete example review article demonstrating the template's frontmatter fields, rating badge, price display and pinned carousel placement.",
+    "content": "# Example Review: Premium Product X Hands-On Test\n\nThis is a **pinned example article**. Articles with `pinned: true` appear in the homepage hero carousel first. Copy this file, change the frontmatter values, and you have a new published article.\n\n## Why Trust Our Reviews\n\nOur testing process covers four dimensions:\n\n- **Performance** — lab-tested under standardized conditions\n- **Build quality** — 30-day continuous use assessment\n- **Value** — compared against 5 competitors in the same price bracket\n- **Support** — warranty and after-sales responsiveness\n\n> Tip: blockquotes, tables, and lists are all styled by the built-in typography system.\n\n## Spec Comparison\n\n| Parameter | Product X | Competitor A | Competitor B |\n|-----------|-----------|--------------|--------------|\n| Weight | 1.2 kg | 1.4 kg | 0.9 kg |\n| Battery life | 12 h | 10 h | 8 h |\n| Warranty | 2 years | 1 year | 2 years |\n| Price | $299 | $349 | $259 |\n\n## Who Should Buy It\n\n**Recommended for:** enthusiasts who need top-tier performance and don't mind paying a premium.\n\n**Skip it if:** you only use it occasionally — Competitor B offers 80% of the performance at a lower price.\n\n## Verdict\n\nProduct X earns its price with excellent performance and a two-year warranty. [Check current price here](https://example.com/affiliate-link) — this is where your affiliate link goes.\n\n*Rating: 4.7/5 — update the `rating` field in frontmatter to change the star badge.*",
+    "rating": 4.7,
+    "price": "$299",
+    "pinned": true
+  },
+  {
+    "slug": "example-buying-guide-first-product",
+    "title": "Example Buying Guide: How to Choose Your First Product",
+    "date": "2026-01-16",
+    "category": "guides",
+    "tags": [
+      "buying-guide",
+      "beginner",
+      "example"
+    ],
+    "author": "Editorial Team",
+    "featuredImage": "",
+    "excerpt": "A walkthrough of a standard buying guide structure: needs analysis, budget tiers, feature checklist, and final recommendations.",
+    "content": "# Example Buying Guide: How to Choose Your First Product\n\nBuying guides target readers early in the purchase funnel. A proven structure:\n\n## 1. Define Your Needs\n\nAnswer three questions before comparing anything:\n\n1. **What problem are you solving?** Write it down in one sentence.\n2. **How often will you use it?** Daily use justifies a higher budget.\n3. **What's your hard budget cap?** Include accessories and consumables.\n\n## 2. Know the Three Price Tiers\n\n- **Budget ($50–100):** reliable basics, fewer convenience features\n- **Mid-range ($100–300):** best value for most buyers\n- **Premium ($300+):** marginal gains, better build and support\n\n## 3. The Feature Checklist\n\nRate each candidate on the features that actually matter to you:\n\n| Feature | Must-have? | Product X | Product Y |\n|---------|-----------|-----------|-----------|\n| Fast charging | Yes | ✅ | ✅ |\n| App control | Nice to have | ✅ | ❌ |\n| Offline mode | Yes | ❌ | ✅ |\n\n## 4. Final Recommendation\n\nGive one clear pick per budget tier, then link to your full reviews:\n\n- Best overall: [Product X review](/article/example-review-premium-product-x)\n- Best budget: your pick here\n- Best premium: your pick here\n\n---\n\nDuplicate this file as a starting point for every new guide.",
+    "pinned": false
+  }
+]

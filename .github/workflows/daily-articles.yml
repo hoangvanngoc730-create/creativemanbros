@@ -1,0 +1,97 @@
+# AI 自动发文（DeepSeek 生成 + 图源配图 + R2 存储）
+#
+# 流程：定时触发 → 阶段化生成文章（content/articles/）→ 重建数据（lib/articles-data.json）
+#       → git push main → Cloudflare Pages Git 集成自动构建部署
+#       （本仓库部署由 CF Git 集成承担，无需部署类 workflow/Secret）
+#
+# ===== 阶段化内容策略（内置，无需配置）=====
+#   阶段一 · 初始化（文章总数 < 50 篇）：
+#     每次运行每分类生成 4 篇（配合每日定时，快速铺满基础内容）
+#   阶段二 · 维护（文章总数 >= 50 篇）：
+#     自动切换为每周一更新一次，每分类 1 篇；其余六天运行后自动跳过（不产生提交）
+#   手动触发（Run workflow）不受周限制，随时可生成
+#   可用环境变量调整：INIT_TARGET / INIT_ARTICLES_PER_CATEGORY
+#                     / MAINTENANCE_ARTICLES_PER_CATEGORY / MAINTENANCE_WEEKDAY
+#   分类与选题关键词：backend/categories.json（建站时按站点行业修改）
+#
+# 前置配置（仓库 Settings → Secrets and variables → Actions → Secrets）：
+#   DEEPSEEK_API_KEY        必填，platform.deepseek.com
+#   UNSPLASH_ACCESS_KEY     推荐，unsplash.com/developers
+#   PEXELS_API_KEY          可选
+#   PIXABAY_API_KEY         可选
+#   R2_ACCOUNT_ID           推荐配图时必填
+#   R2_ACCESS_KEY_ID        推荐配图时必填
+#   R2_SECRET_ACCESS_KEY    推荐配图时必填
+#   R2_BUCKET_NAME          推荐配图时必填
+#   R2_PUBLIC_URL           推荐配图时必填
+# Variables（可选）：
+#   SITE_AUTHOR             文章署名（默认 Editorial Team）
+
+name: Daily Article Generation
+
+on:
+  schedule:
+    # 每天 UTC 0:00 运行（北京时间 8:00）；脚本内部按阶段策略自动决定是否生成
+    - cron: '0 0 * * *'
+  workflow_dispatch:  # 允许手动触发（不受每周一次限制）
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          pip install -r backend/requirements.txt
+          npm ci
+
+      - name: Generate articles
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+          SITE_AUTHOR: ${{ vars.SITE_AUTHOR }}
+        run: python backend/batch_generate_and_save.py
+
+      - name: Rebuild article data
+        run: npm run build:data
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [[ -n $(git status --porcelain) ]]; then
+            git add content/ lib/
+            DATE=$(date +'%Y-%m-%d')
+            COUNT=$(node -e "const d=require('./lib/articles-data.json'); console.log(d.length)")
+            git commit -m "content: daily article generation $DATE" -m "Total articles: $COUNT"
+            git push
+            echo "✅ 已推送新文章，CF Git 集成将自动构建部署上线"
+          else
+            echo "⚠️ 没有生成新文章，跳过提交"
+          fi

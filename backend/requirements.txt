@@ -1,0 +1,17 @@
+# Python 依赖（AI 文章生成 + 配图 + R2 上传）
+# 安装：pip install -r requirements.txt
+
+# HTTP 请求
+requests>=2.31.0
+
+# RSS 解析（素材采集）
+feedparser>=6.0.10
+
+# S3 兼容 API（Cloudflare R2 上传）
+boto3>=1.34.34
+
+# 环境变量加载
+python-dotenv>=1.0.0
+
+# OpenAI SDK（DeepSeek 兼容协议；>=1.55.2 修复与 httpx 0.28 的兼容问题）
+openai>=1.55.2
