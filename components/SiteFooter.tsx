@@ -20,11 +20,11 @@ export function SiteFooter({ site }: SiteFooterProps) {
           {/* 品牌区 */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2.5">
-              <div className="h-9 w-9 rounded-lg bg-brand-primary flex items-center justify-center shrink-0">
-                <span className="text-white font-black text-lg leading-none">
-                  {site.name.charAt(0)}
-                </span>
-              </div>
+              <img
+                src="/logo.svg"
+                alt={site.name}
+                className="h-9 w-9 rounded-lg shrink-0"
+              />
               <span className="font-serif text-lg font-bold tracking-tight">
                 {site.name}
               </span>

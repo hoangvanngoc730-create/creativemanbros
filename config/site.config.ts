@@ -32,6 +32,18 @@ export const siteConfig: SiteConfig = {
       slug: 'inspiration',
       description: 'Creative Inspiration articles and buying advice',
     },
+    {
+      id: 'category-4',
+      name: 'Typography Guides',
+      slug: 'typography-guides',
+      description: 'Typography Guides articles and buying advice',
+    },
+    {
+      id: 'category-5',
+      name: 'Portfolio Guides',
+      slug: 'portfolio-guides',
+      description: 'Portfolio Guides articles and buying advice',
+    },
   ],
 };
 

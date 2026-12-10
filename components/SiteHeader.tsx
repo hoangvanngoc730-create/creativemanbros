@@ -30,11 +30,13 @@ export function SiteHeader({ site }: SiteHeaderProps) {
       <div className="container mx-auto px-4">
         {/* Main Nav Row */}
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Logo（A–Z 黑白单线字标，public/logo.svg） */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="h-9 w-9 rounded-lg bg-brand-primary flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:shadow-brand-primary/20 transition-shadow shrink-0">
-              <span className="text-white font-black text-lg">{site.name.charAt(0)}</span>
-            </div>
+            <img
+              src="/logo.svg"
+              alt={site.name}
+              className="h-9 w-9 rounded-lg shrink-0 transition-transform duration-300 group-hover:scale-105"
+            />
             <div className="hidden sm:block">
               <h1 className="text-base font-black text-white leading-none tracking-tight uppercase">
                 {site.name}

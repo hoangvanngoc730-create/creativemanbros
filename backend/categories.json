@@ -33,5 +33,27 @@
       "mood board guide",
       "typography inspiration"
     ]
+  },
+  {
+    "slug": "typography-guides",
+    "name": "Typography Guides",
+    "keywords": [
+      "font pairing guide",
+      "typography basics",
+      "best free fonts",
+      "font hierarchy design",
+      "typeface selection guide"
+    ]
+  },
+  {
+    "slug": "portfolio-guides",
+    "name": "Portfolio Guides",
+    "keywords": [
+      "how to build a portfolio",
+      "portfolio design tips",
+      "creative portfolio examples",
+      "case study portfolio",
+      "freelance portfolio guide"
+    ]
   }
 ]
