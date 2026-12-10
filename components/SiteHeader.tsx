@@ -6,7 +6,7 @@
 
 import { SiteConfig } from '@/types/article';
 import Link from 'next/link';
-import { Search, Menu, X, Zap } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 interface SiteHeaderProps {
@@ -49,9 +49,10 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                 <li key={category.id}>
                   <Link
                     href={`/category/${category.slug}`}
-                    className="px-3 py-2 text-[12px] font-medium text-slate-400 hover:text-white rounded-md transition-all whitespace-nowrap"
+                    className="group relative px-3 py-2 text-[12px] font-semibold text-slate-300 hover:text-white rounded-md transition-colors whitespace-nowrap"
                   >
                     {category.name}
+                    <span className="absolute left-3 right-3 -bottom-0.5 h-[2px] bg-brand-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -60,17 +61,14 @@ export function SiteHeader({ site }: SiteHeaderProps) {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center bg-brand-surface/60 border border-slate-700/40 rounded-lg px-3 py-1.5 focus-within:border-brand-primary/40 transition-colors">
-              <Search className="h-3.5 w-3.5 text-slate-500 mr-2 shrink-0" />
+            <div className="hidden lg:flex items-center bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 focus-within:border-brand-accent/50 focus-within:bg-white/10 transition-colors">
+              <Search className="h-3.5 w-3.5 text-slate-400 mr-2 shrink-0" />
               <input
                 type="text"
                 placeholder="Search..."
-                className="bg-transparent text-sm text-slate-300 placeholder:text-slate-600 outline-none w-36"
+                aria-label="Search articles"
+                className="bg-transparent text-sm text-slate-200 placeholder:text-slate-500 outline-none w-36"
               />
-            </div>
-            <div className="hidden xl:flex items-center gap-1.5 pl-2 text-xs text-slate-500">
-              <Zap className="h-3 w-3 text-brand-primary" />
-              <span className="font-medium">New Weekly</span>
             </div>
             <button
               className="md:hidden flex items-center justify-center p-2 text-slate-300 hover:text-white rounded-lg hover:bg-white/5 transition-colors"

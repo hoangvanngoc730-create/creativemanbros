@@ -1,6 +1,5 @@
 /**
- * Newsletter订阅组件
- * 邮件订阅表单
+ * Newsletter 订阅组件 —— 品牌色实底锚点段
  */
 
 'use client';
@@ -31,55 +30,51 @@ export function NewsletterSubscribe({
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-brand-primary to-brand-secondary text-white">
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          {/* 图标 */}
-          <div className="mb-6">
-            <svg className="w-16 h-16 mx-auto text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
+    <section className="bg-brand-primary text-white">
+      <div className="container mx-auto px-4 py-16 md:py-20">
+        <div className="max-w-2xl mx-auto text-center">
+          {/* 眉题短线 */}
+          <p className="flex items-center justify-center gap-3 text-[11px] font-bold tracking-[0.25em] uppercase text-white/70 mb-4">
+            <span className="inline-block h-[3px] w-8 bg-white/60" aria-hidden="true" />
+            Newsletter
+            <span className="inline-block h-[3px] w-8 bg-white/60" aria-hidden="true" />
+          </p>
 
-          {/* Title */}
-          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
+          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 tracking-tight text-balance">
             {title}
           </h2>
 
-          {/* Description */}
-          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto" style={{ fontFamily: 'var(--font-inter)', lineHeight: '1.6' }}>
+          <p className="text-base md:text-lg text-white/80 mb-8 max-w-xl mx-auto leading-relaxed">
             {description}
           </p>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+          {/* 表单 */}
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={placeholder}
               required
-              className="flex-1 px-6 py-4 rounded-full text-brand-dark placeholder:text-gray-400 focus:outline-none focus:ring-4 focus:ring-brand-accent/50"
-              style={{ fontFamily: 'var(--font-inter)' }}
+              aria-label="Email address"
+              className="flex-1 px-5 py-3.5 rounded-full text-brand-dark bg-white placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-white/30"
             />
             <button
               type="submit"
-              className="px-8 py-4 bg-brand-accent hover:bg-brand-accent/90 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap btn-text"
-              style={{ fontFamily: 'var(--font-inter)' }}
+              className="px-7 py-3.5 bg-brand-dark hover:bg-black/80 text-white font-bold rounded-full transition-colors duration-300 whitespace-nowrap text-sm tracking-wide"
             >
               {buttonText}
             </button>
           </form>
 
-          {/* Success Message */}
+          {/* 成功提示 */}
           {isSubscribed && (
-            <div className="mt-6 p-4 bg-white/20 rounded-lg inline-block">
+            <div className="mt-6 p-4 bg-white/15 rounded-lg inline-block" role="status">
               <p className="font-semibold">✓ Successfully subscribed! Thank you for joining us.</p>
             </div>
           )}
 
-          {/* Privacy Note */}
-          <p className="mt-6 text-sm text-white/70">
+          <p className="mt-6 text-xs text-white/60">
             We respect your privacy and you can unsubscribe at any time.
           </p>
         </div>

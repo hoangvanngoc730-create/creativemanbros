@@ -1,5 +1,5 @@
 /**
- * Site Footer Component
+ * 站点页脚 —— 深色收尾锚点（与页头呼应）
  */
 
 import { SiteConfig } from '@/types/article';
@@ -14,38 +14,37 @@ export function SiteFooter({ site }: SiteFooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t bg-background">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* About Us */}
+    <footer className="bg-brand-dark text-white">
+      <div className="container mx-auto px-4 py-14 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+          {/* 品牌区 */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center shadow-md">
-                <span className="text-white font-bold text-xl" style={{ fontFamily: 'var(--font-serif)' }}>
+            <div className="flex items-center space-x-2.5">
+              <div className="h-9 w-9 rounded-lg bg-brand-primary flex items-center justify-center shrink-0">
+                <span className="text-white font-black text-lg leading-none">
                   {site.name.charAt(0)}
                 </span>
               </div>
-              <span className="font-bold text-lg" style={{ fontFamily: 'var(--font-serif)' }}>
+              <span className="font-serif text-lg font-bold tracking-tight">
                 {site.name}
               </span>
             </div>
-            <p className="text-sm text-muted-foreground" style={{ fontFamily: 'var(--font-inter)' }}>
+            <p className="text-sm text-white/60 leading-relaxed max-w-xs">
               {site.description}
             </p>
           </div>
 
-          {/* Categories */}
+          {/* 分类 */}
           <div>
-            <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-inter)' }}>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
               Categories
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {site.categories.map((category) => (
                 <li key={category.id}>
                   <Link
                     href={`/category/${category.slug}`}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    style={{ fontFamily: 'var(--font-inter)' }}
+                    className="text-white/70 hover:text-white transition-colors"
                   >
                     {category.name}
                   </Link>
@@ -54,94 +53,70 @@ export function SiteFooter({ site }: SiteFooterProps) {
             </ul>
           </div>
 
-          {/* Quick Links */}
+          {/* 快速链接 */}
           <div>
-            <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-inter)' }}>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
               Quick Links
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link
-                  href="/"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  style={{ fontFamily: 'var(--font-inter)' }}
-                >
+                <Link href="/" className="text-white/70 hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/about"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  style={{ fontFamily: 'var(--font-inter)' }}
-                >
+                <Link href="/about" className="text-white/70 hover:text-white transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  style={{ fontFamily: 'var(--font-inter)' }}
-                >
+                <Link href="/contact" className="text-white/70 hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/privacy"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  style={{ fontFamily: 'var(--font-inter)' }}
-                >
+                <Link href="/privacy" className="text-white/70 hover:text-white transition-colors">
                   Privacy Policy
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Social Media */}
+          {/* 关注我们 */}
           <div>
-            <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider" style={{ fontFamily: 'var(--font-inter)' }}>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
               Follow Us
             </h3>
-            <div className="flex space-x-4">
+            <div className="flex space-x-3">
               <a
                 href="#"
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
                 aria-label="X"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4.5 w-4.5" />
               </a>
               <a
                 href="/rss.xml"
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
                 aria-label="RSS"
               >
-                <Rss className="h-5 w-5" />
+                <Rss className="h-4.5 w-4.5" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="mt-12 pt-8 border-t text-sm text-muted-foreground">
+        {/* 底部版权 */}
+        <div className="mt-12 pt-8 border-t border-white/10 text-sm text-white/50">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p style={{ fontFamily: 'var(--font-inter)' }}>
+            <p>
               © {currentYear} {site.name}. All rights reserved.
             </p>
-            <div className="flex gap-4">
-              <Link
-                href="/privacy"
-                className="hover:text-foreground transition-colors"
-                style={{ fontFamily: 'var(--font-inter)' }}
-              >
+            <div className="flex gap-5">
+              <Link href="/privacy" className="hover:text-white/80 transition-colors">
                 Privacy Policy
               </Link>
-              <Link
-                href="/terms"
-                className="hover:text-foreground transition-colors"
-                style={{ fontFamily: 'var(--font-inter)' }}
-              >
+              <Link href="/terms" className="hover:text-white/80 transition-colors">
                 Terms of Service
               </Link>
             </div>

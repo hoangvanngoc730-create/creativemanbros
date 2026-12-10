@@ -1,11 +1,12 @@
 /**
- * 英雄网格布局组件 - 杂志风格的首屏展示
+ * 首屏精选网格 —— 杂志式 2+1+1 布局
+ * 图片+遮罩统一风格，分类章替代营销标签
  */
 
 import { Article } from '@/types/article';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, User } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { categoryName } from '@/config/site.config';
 
 interface HeroGridProps {
@@ -21,110 +22,76 @@ export function HeroGrid({ featuredArticles }: HeroGridProps) {
   const sideArticles = featuredArticles.slice(1, 3);
 
   return (
-    <section className="mb-12">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 h-auto md:h-[600px]">
-        {/* 主文章 - 占2/3宽度 */}
-        <div className="md:col-span-2 relative overflow-hidden rounded-2xl group shadow-soft bg-white">
-          <Link href={`/article/${mainArticle.slug}`} className="block h-full">
-            <div className="relative h-full">
-              {/* 实际图片 */}
-              {mainArticle.featuredImage && (
-                <Image
-                  src={mainArticle.featuredImage}
-                  alt={mainArticle.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  priority
-                />
-              )}
-              {/* 渐变遮罩 */}
-              {mainArticle.featuredImage && (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10" />
-              )}
-              {/* 备用背景 */}
-              {!mainArticle.featuredImage && (
-                <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/20 to-brand-light z-0" />
-              )}
-              <div className="absolute top-4 left-4 z-20">
-                <span className="badge-primary shadow-lg">
-                  JUST IN
+    <section>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* 主文章 */}
+        <div className="relative overflow-hidden rounded-2xl group min-h-[320px] md:min-h-[460px] shadow-soft">
+          <Link href={`/article/${mainArticle.slug}`} className="absolute inset-0">
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-primary to-brand-secondary" />
+            {mainArticle.featuredImage && (
+              <Image
+                src={mainArticle.featuredImage}
+                alt={mainArticle.title}
+                fill
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                priority
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white">
+              <span className="inline-flex items-center px-2.5 py-1 mb-4 bg-white/95 rounded-md text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+                {categoryName(mainArticle.category)}
+              </span>
+              <h2 className="font-serif text-2xl md:text-4xl font-bold leading-tight group-hover:text-brand-accent transition-colors duration-300 line-clamp-2 text-balance">
+                {mainArticle.title}
+              </h2>
+              <p className="mt-3 text-sm text-white/75 line-clamp-2 max-w-xl leading-relaxed">
+                {mainArticle.excerpt}
+              </p>
+              <div className="mt-4 flex items-center gap-4 text-xs text-white/60">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3 w-3" />
+                  {Math.max(1, Math.ceil(mainArticle.content.length / 400))} min read
                 </span>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-6 z-20 text-white">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-sm font-medium tracking-wide uppercase opacity-90">{categoryName(mainArticle.category)}</span>
-                </div>
-                <h2 className="font-serif text-3xl md:text-4xl font-bold leading-tight mb-3 group-hover:text-brand-accent transition-colors">
-                  {mainArticle.title}
-                </h2>
-                <p className="text-sm opacity-90 line-clamp-2 mb-3">
-                  {mainArticle.excerpt}
-                </p>
-                <div className="flex items-center gap-4 text-xs opacity-75">
-                  <div className="flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
-                    <span>{Math.ceil(mainArticle.content.length / 400)} min read</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <User className="h-3 w-3" />
-                    <span>{mainArticle.author}</span>
-                  </div>
-                </div>
+                <span>{mainArticle.author}</span>
               </div>
             </div>
           </Link>
         </div>
 
-        {/* 侧边文章 - 占1/3宽度 */}
-        <div className="md:col-span-2 grid grid-rows-2 gap-4">
-          {sideArticles.map((article, index) => (
+        {/* 侧边文章（2 张竖排） */}
+        <div className="grid grid-rows-2 gap-5">
+          {sideArticles.map((article) => (
             <div
               key={article.slug}
-              className="relative overflow-hidden rounded-2xl group shadow-card bg-white hover:shadow-lg transition-all duration-300"
+              className="relative overflow-hidden rounded-2xl group min-h-[150px] md:min-h-[220px] shadow-soft"
             >
-              <Link href={`/article/${article.slug}`} className="block h-full">
-                <div className="relative h-full">
-                  {/* 实际图片 */}
-                  {article.featuredImage && (
-                    <Image
-                      src={article.featuredImage}
-                      alt={article.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                    />
-                  )}
-                  {/* 渐变遮罩 */}
-                  {article.featuredImage && (
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10" />
-                  )}
-                  {/* 备用背景 */}
-                  {!article.featuredImage && (
-                    <div className="absolute inset-0 bg-gradient-to-br from-brand-light to-white z-0" />
-                  )}
-                  <div className="absolute top-3 left-3 z-20">
-                    <span className="badge-secondary text-xs shadow-md">
-                      TRENDING
+              <Link href={`/article/${article.slug}`} className="absolute inset-0">
+                <div className="absolute inset-0 bg-gradient-to-br from-brand-secondary to-brand-primary" />
+                {article.featuredImage && (
+                  <Image
+                    src={article.featuredImage}
+                    alt={article.title}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                  <span className="inline-flex items-center px-2 py-0.5 mb-3 bg-white/95 rounded text-[10px] font-bold uppercase tracking-wider text-brand-dark">
+                    {categoryName(article.category)}
+                  </span>
+                  <h3 className="font-serif text-lg md:text-xl font-bold leading-snug group-hover:text-brand-accent transition-colors duration-300 line-clamp-2">
+                    {article.title}
+                  </h3>
+                  <div className="mt-2.5 flex items-center gap-3 text-[11px] text-white/60">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3 w-3" />
+                      {Math.max(1, Math.ceil(article.content.length / 400))} min
                     </span>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-4 z-20 text-white">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xs font-medium tracking-wide uppercase opacity-90">{categoryName(article.category)}</span>
-                    </div>
-                    <h3 className="font-serif text-xl font-bold leading-tight mb-2 group-hover:text-brand-accent transition-colors">
-                      {article.title}
-                    </h3>
-                    <div className="flex items-center gap-3 text-xs opacity-75">
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        <span>{Math.ceil(article.content.length / 400)} min</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <User className="h-3 w-3" />
-                        <span>{article.author}</span>
-                      </div>
-                    </div>
+                    <span>{article.author}</span>
                   </div>
                 </div>
               </Link>

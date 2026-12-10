@@ -33,5 +33,75 @@
     "excerpt": "A working brand style guide in one page: the four decisions it must lock down, the assets it must contain, and the trap that kills most first attempts.",
     "content": "# How to Build a Brand Style Guide from Scratch\n\nA style guide isn't a design museum — it's an instruction manual that lets anyone produce on-brand work without calling you. Here's how we build them for small brands.\n\n## The Four Decisions a Guide Must Lock Down\n\n**1. Colour, with exact values.** Primary, secondary, neutrals — hex for screens, and note contrast pairs that pass accessibility. Six colours maximum. A brand with twenty brand colours has no brand colours.\n\n**2. Typography, as usage rules.** Not just fonts — rules: which weight for headlines, which for body, the minimum size for print, the line-height that makes it feel like you. Two families is plenty.\n\n**3. Logo territory.** Where the logo sits, how much clear space surrounds it, which versions exist (full, mark-only, mono) and the forbidden moves — stretching, recolouring, drop shadows.\n\n**4. Voice.** Three adjectives plus examples. \"Direct, warm, precise — we say 'we messed up', never 'an issue occurred.'\" Voice guides prevent the corporate-drift that quietly breaks brands.\n\n## The One-Page Test\n\nIf your guide can't work as a single page, it's a document, not a tool. Our standard one-pager:\n\n- Logo lockups + clear space diagram\n- Colour swatches with hex codes\n- Type specimen with the two families\n- Voice: three words, two example sentences\n- Six \"yes\" examples and two \"no\" examples\n\nThe do/don't examples earn their space — people copy patterns far more reliably than they follow rules.\n\n## The Trap That Kills First Guides\n\nOver-specification. Fifty pages of pixel rules that nobody opens. A guide earns authority through use, and use comes from brevity. Start with one page, grow it only when a real question repeats itself.\n\n## Maintenance\n\nAssign one owner. Review twice a year. Version it — \"Brand v2.1, updated March 2026\" — so the whole company can check they're holding the current truth.\n\nBuild the one-pager this week. The brand consistency you're chasing is an artefact problem, not a talent problem.\n\n---\n\n*Cover photo: Photo by Emily Bernal on Unsplash*",
     "pinned": false
+  },
+  {
+    "slug": "stock-photo-sites-compared",
+    "title": "Stock Photo Sites Compared: Where Designers Actually Source",
+    "date": "2026-12-06",
+    "category": "design-tool-reviews",
+    "tags": [
+      "stock photos",
+      "assets",
+      "comparison",
+      "review"
+    ],
+    "author": "The Bros, Creative Man Bros",
+    "featuredImage": "https://images.unsplash.com/photo-1647427854253-b92bb40c9330?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHw0fHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwwfDB8fHwxNzk2OTE4ODY3fDA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop",
+    "excerpt": "Unsplash, Pexels, Pixabay and the paid tiers compared on selection quality, licence safety and search reality — plus the tricks for avoiding the stock-photo look.",
+    "content": "# Stock Photo Sites Compared: Where Designers Actually Source\n\nEvery project needs images and nobody has a photographer. The stock ecosystem has consolidated into a clear hierarchy — here's who's good for what, and how to escape the \"stock photo\" smell.\n\n## The Honest Comparison\n\n| Source | Price | Strength | Watch out |\n|---|---|---|---|\n| Unsplash | Free | Quality ceiling of free photography | Same 50 photos everywhere |\n| Pexels | Free | Video library + breadth | Uneven photography tier |\n| Pixabay | Free | Illustrations, vectors | Dated material in the mix |\n| Envato Elements | ~£15/mo | Massive all-you-can-eat | Licence tied to subscription period |\n| Adobe Stock | Per-asset | Editorial + integration | Cost at volume |\n| Shutterstock | Per-asset | Depth on niche/business imagery | The most \"stock\" aesthetic of all |\n\n## The Reality of Free\n\nUnsplash changed the industry twice: by making free photography genuinely good, and then by making **the same good photographs appear on ten thousand sites**. The handshaking-coworkers genre has a free-tier equivalent — the \"authentic laptop by a window\" canon. Free works; free + first-page-of-search-results = visible free.\n\n**The fix:** search three layers deep. Page one of any free library is the oversaturated zone; the fifth page holds the photographs nobody picked yet.\n\n## When Paid Earns Itself\n\n- **Client work with licence anxiety**: commercial-use indemnification is the real paid feature, not the pixels\n- **Niche subject matter**: industry, medical, regional business photography — the free libraries thin out fast\n- **Consistency**: a single paid shoot/set matching across a whole site beats \"assorted free photos that nearly match\"\n\n## De-Stocking Techniques\n\n1. **Crop aggressively** — the stock tell is the over-wide composition; tight crops feel editorial\n2. **Duo-tone/tint overlays** — a brand-colour multiply layer unifies assorted sources instantly\n3. **Mix with real material** — one genuine team photo, screenshot, or product shot per page anchors everything around it\n4. **Avoid the canonical poses** — anyone pointing at a screen, laughing at salad, or thumbs-uping\n\n## Our Workflow\n\nConcept decks and internal work: Unsplash/Pexels, pages deep. Client deliverables: Envato for volume projects, Adobe Stock for singles. And always — always — one real photograph per project, even if it's just the client's own workshop. Realness is a spice you cannot fake.\n\n---\n\n*Cover photo: Photo by KOBU Agency on Unsplash*",
+    "rating": 4,
+    "pinned": false
+  },
+  {
+    "slug": "building-colour-palette-60-30-10",
+    "title": "Building a Colour Palette: The 60-30-10 Method",
+    "date": "2026-12-05",
+    "category": "branding-guides",
+    "tags": [
+      "colour",
+      "palette",
+      "branding",
+      "tutorial"
+    ],
+    "author": "The Bros, Creative Man Bros",
+    "featuredImage": "https://images.unsplash.com/photo-1487523117656-d5d117ad47c5?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwzfHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwwfDB8fHwxNzk2OTE4ODY3fDA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop",
+    "excerpt": "Why most amateur palettes feel wrong (too many equal citizens) and the one interior-design rule that fixes brands, decks and websites alike — with worked examples.",
+    "content": "# Building a Colour Palette: The 60-30-10 Method\n\nBad palettes almost always fail the same way: five colours, all shouting, none in charge. The 60-30-10 rule — borrowed from interior design — is the fastest cure in the business.\n\n## The Rule\n\nA palette has three jobs, in this proportion:\n\n- **60% — the dominant**: your background/base colour. Usually a neutral (near-white, warm off-white, or a deep dark). It sets the temperature of everything.\n- **30% — the secondary**: supporting colour — section backgrounds, illustrations, secondary buttons. Often a muted or desaturated companion to the accent.\n- **10% — the accent**: the single loud one. CTAs, links, highlights. Its power comes *from* its scarcity.\n\n## Worked Example\n\nTake a coffee brand:\n\n- 60%: warm cream `#F7F3EC` (the temperature)\n- 30%: deep espresso `#3B2F2A` (text, footer, headers)\n- 10%: burnt orange `#E8663C` (buttons, links, the logo mark)\n\nEvery page, package and post now has the same visual metabolism: cream dominates, espresso structures, orange acts. Swap the orange for teal and it's a fintech; swap the cream for charcoal and it's an evening brand. Same skeleton, different species — that's a *system*, not a coincidence.\n\n## The Three Rules People Break\n\n1. **Two accents, no dominant.** The most common amateur tell. Two loud colours halve each other's power and double the decisions.\n2. **Neutrals with no temperature.** Pure grey #808080 flattens everything — tint it toward your dominant (warm grey under cream, cool grey under blue) and the whole palette knits together.\n3. **Contrast you can't check.** The 10% accent on the 60% background must pass contrast (4.5:1 for text) — or your \"brand colour\" is decorative-only. Tools check this in seconds; most palettes fail their own website.\n\n## Sourcing Palettes Honestly\n\nPhotography is the honest start: pull a palette from one strong photo of the brand's world (the workshop, the landscape, the material). Coolors and Adobe Color work for exploration — but the photo method guarantees the palette *belongs* to the brand rather than to a trend.\n\n## The Discipline Test\n\nCan you name each colour's job out loud? If two colours share a job, delete one. If any colour has no job, it's decoration — and decoration is where \"amateur\" hides in palettes. Three roles, three voices, one in charge.\n\n---\n\n*Cover photo: Photo by Tran Mau Tri Tam ✪ on Unsplash*",
+    "pinned": false
+  },
+  {
+    "slug": "best-free-design-tools-2026",
+    "title": "Best Free Design Tools: What's Genuinely Usable in 2026",
+    "date": "2026-12-04",
+    "category": "design-tool-reviews",
+    "tags": [
+      "free tools",
+      "design software",
+      "review"
+    ],
+    "author": "The Bros, Creative Man Bros",
+    "featuredImage": "https://images.unsplash.com/photo-1716471330463-f475b00f0506?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwyfHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwwfDB8fHwxNzk2OTE4ODY3fDA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop",
+    "excerpt": "The free tier of design software has stopped being a demo — we rate the tools that handle real client work, and where each one still hits its ceiling.",
+    "content": "# Best Free Design Tools: What's Genuinely Usable in 2026\n\n\"Free design tool\" used to mean a toy. The current free tier can carry a freelance career through year one — here's what's actually professional-grade, and where each ceiling sits.\n\n## The Ratings\n\n| Tool | Professional work? | The ceiling |\n|---|---|---|\n| Figma (free tier) | Yes — UI, wireframes, decks | 3 files, 3 collaborators |\n| GIMP | Yes — raster editing | Interface patience, CMYK gaps |\n| Inkscape | Yes — vector work | Learning curve, some SVG quirks |\n| Photopea | Yes — browser Photoshop clone | Browser dependency |\n| Krita | Yes — illustration/painting | Not a photo editor |\n| Canva (free) | Fast content, not brand work | Font/asset lock-in to paid |\n\n## Where Each Earns Its Keep\n\n**Figma's free tier is the story of the decade** — three project files with unlimited pages each, which is genuinely 80% of a solo designer's work organised well. Collaborators limited, but solo practice runs completely free.\n\n**Photopea** deserves its cult status: opens PSDs, runs in any browser, costs nothing. For occasional photo work between proper tools, it's erased the \"pirate Photoshop\" era entirely.\n\n**Inkscape** remains the serious free vector answer — clumsy at first contact, powerful once learned. Logo and illustration work at a level that satisfies paying clients.\n\n**Krita** is the illustration pick: brushes and canvas handling better than paid generalists, because it's built by and for illustrators.\n\n## Where Free Still Fails\n\n- **CMYK/print production**: GIMP's colour management remains the weak spot — print work still wants paid Affinity-tier software\n- **Asset ecosystems**: stock libraries, brand kits, premium fonts — the free tool is free, the assets cost\n- **Collaboration scale**: past 3 files or a second regular collaborator, Figma's tier shows its edges\n\n## The Smart Stack for Year One\n\nFigma (structure + UI) + Photopea (quick raster) + Inkscape (vector/logo) + Google Fonts. Total cost: zero. Ceiling: reached only when client volume does — and by then, one Affinity purchase (~£70, one-off, no subscription) covers the gap.\n\nFree stopped meaning compromised; it now means \"upgrade only when the work demands it\".\n\n---\n\n*Cover photo: Photo by Andy Brown on Unsplash*",
+    "rating": 4.2,
+    "price": "£0",
+    "pinned": false
+  },
+  {
+    "slug": "how-to-write-logo-design-brief",
+    "title": "How to Write a Logo Design Brief (That Gets Results)",
+    "date": "2026-12-03",
+    "category": "branding-guides",
+    "tags": [
+      "logo",
+      "brief",
+      "branding",
+      "guide"
+    ],
+    "author": "The Bros, Creative Man Bros",
+    "featuredImage": "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwwfDB8fHwxNzk2OTE4ODY3fDA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop",
+    "excerpt": "The difference between a logo that takes three rounds and one that lands first time is usually the brief. The template, with the four questions every designer needs answered.",
+    "content": "# How to Write a Logo Design Brief (That Gets Results)\n\nA logo project goes sideways in the brief, not the design. When a designer asks good questions, the concepts arrive close; when the brief is vibes, you buy three revision rounds. Here's the brief structure we send clients to fill before any sketching starts.\n\n## The Four Questions That Matter\n\n**1. What does the business actually do — in one sentence, to a stranger?**\nNot the mission statement. \"We fit kitchens in South Manchester\" beats \"we transform living spaces with artisanal craftsmanship\". The logo's job is recognition; the brief must define what's being recognised.\n\n**2. Who's the audience — and who ISN'T?**\n\"Everyone\" is the answer that produces beige design. A logo for tradespeople booking via phone differs from one aimed at design studios. Include the exclusions — they sharpen every choice after.\n\n**3. Where will it live, in priority order?**\nVan signage? Instagram avatar? Embroidered on shirts? Storefront? A logo that must survive at 32px in an app circle and on a 3-metre banner has different geometry than one living only on invoices. Rank the top three placements.\n\n**4. What's the 5-year truth?**\nRenaming, expanding, pivoting — a logo built for the current product line dies with it. Brief for the business as it intends to exist, not just today's menu.\n\n## The Useful Extras\n\n- **3-5 reference logos you like — and crucially, WHY.** \"Like the shape, not the colour\" is brief gold\n- **2-3 you dislike** — negative space defines taste faster than positive\n- **Existing brand assets** (fonts, colours, photography) if any\n- **Hard constraints**: name lockups, must-keep elements, legal marks\n\n## What to Leave OUT\n\n- \"Make it pop\" — energy without direction\n- Colour psychology folklore from a blog\n- Your cousin's sketch (unless it's genuinely part of the brand history)\n- Requests to \"try lots of styles\" — that's what search engines are for; briefs are for committing\n\n## The One-Page Test\n\nA good brief fits one page: the four answers, five references, three constraints. If it's longer, the project isn't defined yet — and no designer can define it for you. Write the brief you'd want to receive: specific, honest, and decided.\n\n---\n\n*Cover photo: Photo by Theme Photos on Unsplash*",
+    "pinned": false
   }
 ]
