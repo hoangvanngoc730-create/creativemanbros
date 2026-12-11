@@ -1,6 +1,7 @@
 /**
  * 构建数据脚本：content/articles 下所有 .md → lib/articles-data.json
  * 运行时机：npm run build / npm run dev 前自动执行，也可手动 npm run build:data
+ * 渲染窗口：只输出最新 200 篇（以文章日期为准；置顶仅为窗口内展示排序，不豁免窗口）
  *
  * Markdown Front Matter 支持字段：
  *   title        文章标题（必填）
@@ -78,18 +79,26 @@ async function build() {
     }
   }
 
-  // 排序：置顶文章优先，其余按日期倒序
-  articles.sort((a, b) => {
+  // 渲染窗口：站点只渲染加载最新 200 篇（以文章日期为准，超出部分不进数据/不生成页面）
+  const RENDER_LIMIT = 200;
+  articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const rendered = articles.slice(0, RENDER_LIMIT);
+  if (articles.length > rendered.length) {
+    console.log(`  渲染窗口: 共 ${articles.length} 篇，保留最新 ${rendered.length} 篇`);
+  }
+
+  // 窗口内展示排序：置顶文章优先，其余按日期倒序
+  rendered.sort((a, b) => {
     const aPinned = a.pinned === true ? 1 : 0;
     const bPinned = b.pinned === true ? 1 : 0;
     if (aPinned !== bPinned) return bPinned - aPinned;
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
 
-  await writeFile(OUTPUT_FILE, JSON.stringify(articles, null, 2), 'utf8');
+  await writeFile(OUTPUT_FILE, JSON.stringify(rendered, null, 2), 'utf8');
 
-  console.log(`✓ 构建完成：${articles.length} 篇文章 → ${path.relative(ROOT, OUTPUT_FILE)}`);
-  const categories = [...new Set(articles.map((a) => a.category))];
+  console.log(`✓ 构建完成：渲染 ${rendered.length} / 共 ${articles.length} 篇文章 → ${path.relative(ROOT, OUTPUT_FILE)}`);
+  const categories = [...new Set(rendered.map((a) => a.category))];
   if (categories.length > 0) {
     console.log(`  分类: ${categories.join(', ')}`);
   }

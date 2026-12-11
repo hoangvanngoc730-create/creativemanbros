@@ -402,7 +402,7 @@ Generate the complete article now."""
                     front_matter += f'{key}: {value}\n'
                 else:
                     # YAML 双引号字符串必须转义反斜杠与双引号（AI 摘要含引号时曾导致解析失败、文章被静默跳过）
-                    escaped = str(value).replace('\\', '\\\\').replace('\"', '\\"')
+                    escaped = str(value).replace('\\', '\\\\').replace('"', '\\"')
                     front_matter += f'{key}: "{escaped}"\n'
             front_matter += "---\n"
 
@@ -552,40 +552,48 @@ def count_existing_articles(content_dir):
     return total
 
 
-def decide_generation_plan(current_count, today_weekday, event_name):
+def decide_generation_plan(current_count):
     """
-    阶段化内容策略（返回 skip / per_category / 计划说明）：
+    阶段化内容策略（返回 per_category / rotate / 计划说明）：
 
     阶段一 · 初始化（文章总数 < INIT_TARGET）：
         每次运行每分类生成 INIT_ARTICLES_PER_CATEGORY 篇（配合每日定时，快速铺满基础内容）
-    阶段二 · 维护（文章总数 >= INIT_TARGET）：
-        每周 MAINTENANCE_WEEKDAY 更新一次，每分类 MAINTENANCE_ARTICLES_PER_CATEGORY 篇；
-        其余六天自动跳过（手动触发与本地运行不受周限制）
+    阶段二 · 保持（文章总数 >= INIT_TARGET）：
+        每天只生成 1 篇，且每次只更新 1 个分类（分类轮换：按最新文章所属分类取下一个）
 
-    可用环境变量覆盖：INIT_TARGET(50) / INIT_ARTICLES_PER_CATEGORY(4)
-                      / MAINTENANCE_ARTICLES_PER_CATEGORY(1) / MAINTENANCE_WEEKDAY(0=周一)
+    站点渲染窗口：只加载最新 200 篇（以文章日期为准，scripts/build-data.mjs 控制）
+
+    可用环境变量覆盖：INIT_TARGET(200) / INIT_ARTICLES_PER_CATEGORY(4)
     """
-    init_target = int(os.getenv('INIT_TARGET', '50') or 50)
+    init_target = int(os.getenv('INIT_TARGET', '200') or 200)
     init_per_category = int(os.getenv('INIT_ARTICLES_PER_CATEGORY', '4') or 4)
-    maintenance_per_category = int(os.getenv('MAINTENANCE_ARTICLES_PER_CATEGORY', '1') or 1)
-    weekly_weekday = int(os.getenv('MAINTENANCE_WEEKDAY', '0') or 0)
-    weekday_names = ['一', '二', '三', '四', '五', '六', '日']
-
-    # 定时触发的运行才受"每周一次"限制（手动触发 workflow_dispatch / 本地运行随时可跑）
-    is_scheduled = event_name == 'schedule'
 
     if current_count < init_target:
         desc = (f"🚀 初始化模式: 每分类生成 {init_per_category} 篇"
                 f"（当前 {current_count} 篇 < 目标 {init_target}，还差 {init_target - current_count} 篇）")
-        return False, init_per_category, desc
+        return init_per_category, False, desc
 
-    if is_scheduled and today_weekday != weekly_weekday:
-        desc = (f"⏸️ 维护模式: 已有 {current_count} 篇（≥{init_target}），"
-                f"每周{weekday_names[weekly_weekday]}更新一次，今日（周{weekday_names[today_weekday]}）跳过")
-        return True, 0, desc
+    desc = (f"🔄 保持模式: 今日生成 1 篇（分类轮换，当前 {current_count} 篇，"
+            f"站点渲染最新 {init_target} 篇）")
+    return 1, True, desc
 
-    desc = f"🔄 维护模式: 每分类更新 {maintenance_per_category} 篇（每周{weekday_names[weekly_weekday]}一次，当前 {current_count} 篇）"
-    return False, maintenance_per_category, desc
+
+def pick_rotating_category(categories, content_dir):
+    """分类轮换：取最新文章所属分类的下一个分类（无文章时取第一个）"""
+    latest_key, latest_cat = None, None
+    for root, _dirs, files in os.walk(content_dir):
+        cat_slug = os.path.basename(root)
+        for f in files:
+            if f.endswith('.md'):
+                key = (os.path.getmtime(os.path.join(root, f)), f)
+                if latest_key is None or key > latest_key:
+                    latest_key, latest_cat = key, cat_slug
+    if latest_cat is None:
+        return categories[0]
+    slugs = [c['slug'] for c in categories]
+    if latest_cat in slugs:
+        return categories[(slugs.index(latest_cat) + 1) % len(slugs)]
+    return categories[0]
 
 
 def main():
@@ -593,22 +601,20 @@ def main():
     try:
         generator = BatchArticleSaver()
 
-        # 阶段化策略：初始化（<50 篇，每分类 4 篇）→ 维护（每周一次，每分类 1 篇）
+        # 阶段化策略：初始化（<200 篇，每分类 4 篇）→ 保持（每天 1 篇，分类轮换）
         current = count_existing_articles(generator.content_dir)
         print(f"📚 当前文章总数: {current}")
-        skip, per_category, plan = decide_generation_plan(
-            current_count=current,
-            today_weekday=datetime.now().weekday(),
-            event_name=os.getenv('GITHUB_EVENT_NAME', ''),
-        )
+        per_category, rotate, plan = decide_generation_plan(current_count=current)
         print(plan)
         sys.stdout.flush()
 
-        if skip:
-            # 维护期非更新日：正常退出（无文件变更，workflow 的提交步骤会自动跳过）
-            return
-
-        generator.run_batch_generation(articles_per_category=per_category)
+        if rotate:
+            category = pick_rotating_category(generator.categories, generator.content_dir)
+            print(f"🔁 轮换分类: {category['name']} ({category['slug']})")
+            sys.stdout.flush()
+            generator.run_batch_generation(articles_per_category=1, categories=[category])
+        else:
+            generator.run_batch_generation(articles_per_category=per_category)
 
     except KeyboardInterrupt:
         print("\n\n⚠️  生成过程被用户中断")

@@ -5,13 +5,13 @@
 #       （本仓库部署由 CF Git 集成承担，无需部署类 workflow/Secret）
 #
 # ===== 阶段化内容策略（内置，无需配置）=====
-#   阶段一 · 初始化（文章总数 < 50 篇）：
+#   阶段一 · 初始化（文章总数 < 200 篇）：
 #     每次运行每分类生成 4 篇（配合每日定时，快速铺满基础内容）
-#   阶段二 · 维护（文章总数 >= 50 篇）：
-#     自动切换为每周一更新一次，每分类 1 篇；其余六天运行后自动跳过（不产生提交）
-#   手动触发（Run workflow）不受周限制，随时可生成
+#   阶段二 · 保持（文章总数 >= 200 篇）：
+#     每天只更新 1 篇文章，每次只更新 1 个分类（分类轮换：按最新文章所属分类取下一个）
+#   站点渲染窗口：只加载最新 200 篇（以文章日期为准，scripts/build-data.mjs 控制）
+#   手动触发（Run workflow）与定时行为相同
 #   可用环境变量调整：INIT_TARGET / INIT_ARTICLES_PER_CATEGORY
-#                     / MAINTENANCE_ARTICLES_PER_CATEGORY / MAINTENANCE_WEEKDAY
 #   分类与选题关键词：backend/categories.json（建站时按站点行业修改）
 #
 # 前置配置（仓库 Settings → Secrets and variables → Actions → Secrets）：
@@ -33,7 +33,7 @@ on:
   schedule:
     # 每天 UTC 0:00 运行（北京时间 8:00）；脚本内部按阶段策略自动决定是否生成
     - cron: '0 0 * * *'
-  workflow_dispatch:  # 允许手动触发（不受每周一次限制）
+  workflow_dispatch:  # 允许手动触发（与定时行为相同）
 
 permissions:
   contents: write
@@ -110,10 +110,12 @@ jobs:
                 FROM_ADDR="Article Bot <onboarding@resend.dev>"
               fi
               ESC_BODY=$(printf 'New articles published on %s: total %s articles.' "$DATE" "$COUNT" | sed 's/"/\\"/g')
+              # RESEND_NOTIFY_EMAIL 支持逗号分隔多收件人 → 转成 JSON 数组元素
+              TO_JSON=$(printf '%s' "$RESEND_NOTIFY_EMAIL" | sed 's/"/\\"/g; s/,[[:space:]]*/","/g; s/^/"/; s/$/"/')
               curl -sS -X POST "https://api.resend.com/emails" \
                 -H "Authorization: Bearer $RESEND_API_KEY" \
                 -H "Content-Type: application/json" \
-                -d "{\"from\": \"$FROM_ADDR\", \"to\": [\"$RESEND_NOTIFY_EMAIL\"], \"subject\": \"[$(basename $GITHUB_REPOSITORY)] $COUNT articles now live\", \"text\": \"$ESC_BODY\"}" || true
+                -d "{\"from\": \"$FROM_ADDR\", \"to\": [$TO_JSON], \"subject\": \"[$(basename $GITHUB_REPOSITORY)] $COUNT articles now live\", \"text\": \"$ESC_BODY\"}" || true
             fi
           else
             echo "⚠️ 没有生成新文章，跳过提交"

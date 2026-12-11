@@ -6,16 +6,22 @@
 - 数据流：`content/articles/**/*.md` → `scripts/build-data.mjs` → `lib/articles-data.json` → 页面渲染（构建期全量静态化）
 - 部署形态：纯静态导出（`out/`），托管于 Cloudflare Pages，免费额度内可跑大量站点
 
+### 站点规则（强制）
+
+1. **每个网站的文章分类不少于 5 个** —— `new-site.mjs` 会校验 `--categories` 数量，少于 5 个直接报错
+2. **Logo 统一采用 A–Z 黑白单线字标** —— 按 `--name` 首字母自动生成（`scripts/logo-letters.mjs`，全 26 母样例见 `public/logos/a.svg`–`z.svg`）；`logo.svg` 白贴黑字（页头/页脚），`favicon.svg` 黑贴白字（标签页）
+
 ---
 
 ## 一、快速开始（3 分钟）
 
 ```bash
-# 1. 从模板创建新站（自动替换品牌/分类/域名并 git init）
+# 1. 从模板创建新站（自动替换品牌/分类/域名/Logo 并 git init）
+#    注意：分类至少 5 个（站点规则），少于 5 个会报错
 node scripts/new-site.mjs ../my-new-site \
   --name "Pet Gear Lab" \
   --url https://petgearlab.com \
-  --categories "dog-gear:Dog Gear:🐶,cat-gear:Cat Gear:🐱"
+  --categories "dog-gear:Dog Gear,cat-gear:Cat Gear,grooming:Grooming,dog-food:Dog Food,training:Training"
 
 # 2. 本地预览
 cd ../my-new-site
@@ -120,10 +126,11 @@ git push main → CF 自动构建 → 1-2 分钟后线上生效（https://<项�
 ```
 
 **阶段化内容策略**（自动切换，无需配置）：
-- 初始化阶段（< 50 篇）：每次运行每分类生成 4 篇，配合每日定时快速铺满基础内容
-- 维护阶段（≥ 50 篇）：自动切换为**每周一更新一次**，每分类 1 篇；其余天运行后自动跳过
-- 手动触发（Run workflow）与本地运行不受周限制
-- 阈值/篇数可用环境变量调整：`INIT_TARGET` / `INIT_ARTICLES_PER_CATEGORY` / `MAINTENANCE_ARTICLES_PER_CATEGORY` / `MAINTENANCE_WEEKDAY`
+- 初始化阶段（< 200 篇）：每次运行每分类生成 4 篇，配合每日定时快速铺满基础内容
+- 保持阶段（≥ 200 篇）：**每天只更新 1 篇文章**，每次只更新 1 个分类（分类轮换：按最新文章所属分类取下一个）
+- 渲染窗口：站点只渲染加载**最新 200 篇**（以文章日期为准，`scripts/build-data.mjs` 控制，超出部分不生成页面）
+- 手动触发（Run workflow）与定时行为相同
+- 阈值/篇数可用环境变量调整：`INIT_TARGET` / `INIT_ARTICLES_PER_CATEGORY`
 
 **本地手动生成（测试）：**
 
