@@ -31,7 +31,7 @@ async function sendEmail(env, { to, subject, html, text }) {
     },
     body: JSON.stringify({
       from: env.RESEND_FROM || 'Newsletter <onboarding@resend.dev>',
-      to: [to],
+      to: Array.isArray(to) ? to : to.split(',').map((s) => s.trim()).filter(Boolean),
       subject,
       html,
       text,
