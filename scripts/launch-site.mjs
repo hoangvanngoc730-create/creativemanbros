@@ -88,16 +88,21 @@ const SPACESHIP_SECRET = env.SPACESHIP_API_SECRET || process.env.SPACESHIP_API_S
 const CF_TOKEN = env.CF_API_TOKEN || process.env.CF_API_TOKEN;
 const CF_ACCOUNT = env.CF_ACCOUNT_ID || process.env.CF_ACCOUNT_ID;
 // Resend（Pages Functions 邮件服务，functions/api/* 运行时读取）
+// 发件人按用户规则 = info@站点域名；可用 process.env.RESEND_FROM 显式覆盖
 const RESEND_ENV = {
-  RESEND_API_KEY: env.RESEND_API_KEY || '',
-  RESEND_FROM: env.RESEND_FROM || '',
-  RESEND_NOTIFY_EMAIL: env.RESEND_NOTIFY_EMAIL || '',
+  RESEND_API_KEY: env.RESEND_API_KEY || process.env.RESEND_API_KEY || '',
+  RESEND_FROM: process.env.RESEND_FROM || '',
+  RESEND_NOTIFY_EMAIL: env.RESEND_NOTIFY_EMAIL || process.env.RESEND_NOTIFY_EMAIL || '',
 };
 
-function resendEnvVars() {
+function resendEnvVars(siteDomain) {
   const vars = {};
   for (const [k, v] of Object.entries(RESEND_ENV)) {
     if (v) vars[k] = { type: k === 'RESEND_API_KEY' ? 'secret_value' : 'plain_text', value: v };
+  }
+  // 站点发件人：info@{域名}（用户规则 2026-12-11）
+  if (siteDomain && !vars.RESEND_FROM) {
+    vars.RESEND_FROM = { type: 'plain_text', value: `info@${siteDomain}` };
   }
   return vars;
 }
@@ -279,7 +284,7 @@ if (projLookup.status === 200) {
   projectExists = true;
   console.log('  ✓ Pages 项目已存在，跳过创建');
   // 已有项目：补注入 Resend 环境变量（幂等，未配置密钥时跳过）
-  const rv = resendEnvVars();
+  const rv = resendEnvVars(domain);
   if (Object.keys(rv).length) {
     const patchRes = await cf('PATCH', `/accounts/${CF_ACCOUNT}/pages/projects/${projectName}`, {
       deployment_configs: { production: { env_vars: rv } },
@@ -288,7 +293,7 @@ if (projLookup.status === 200) {
     else console.log('  ⚠️ Resend 环境变量注入失败，可稍后在 CF Dashboard → Settings → Environment variables 手动添加');
   }
 } else {
-  const rv = resendEnvVars();
+  const rv = resendEnvVars(domain);
   const projRes = await cf('POST', `/accounts/${CF_ACCOUNT}/pages/projects`, {
     name: projectName,
     production_branch: 'main',
