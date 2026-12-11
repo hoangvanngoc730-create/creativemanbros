@@ -86,6 +86,10 @@ const secrets = {
   R2_SECRET_ACCESS_KEY: fileValues.R2_SECRET_ACCESS_KEY,
   R2_BUCKET_NAME: args.bucket || fileValues.R2_BUCKET_NAME,
   R2_PUBLIC_URL: args.publicUrl || fileValues.R2_PUBLIC_URL,
+  // Resend（发文邮件报告，可选：RESEND_API_KEY + RESEND_NOTIFY_EMAIL 都配置才启用）
+  RESEND_API_KEY: fileValues.RESEND_API_KEY,
+  RESEND_NOTIFY_EMAIL: fileValues.RESEND_NOTIFY_EMAIL,
+  RESEND_FROM: fileValues.RESEND_FROM,
 };
 
 const variables = {};

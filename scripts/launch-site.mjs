@@ -87,6 +87,20 @@ const SPACESHIP_KEY = env.SPACESHIP_API_KEY || process.env.SPACESHIP_API_KEY;
 const SPACESHIP_SECRET = env.SPACESHIP_API_SECRET || process.env.SPACESHIP_API_SECRET;
 const CF_TOKEN = env.CF_API_TOKEN || process.env.CF_API_TOKEN;
 const CF_ACCOUNT = env.CF_ACCOUNT_ID || process.env.CF_ACCOUNT_ID;
+// Resend（Pages Functions 邮件服务，functions/api/* 运行时读取）
+const RESEND_ENV = {
+  RESEND_API_KEY: env.RESEND_API_KEY || '',
+  RESEND_FROM: env.RESEND_FROM || '',
+  RESEND_NOTIFY_EMAIL: env.RESEND_NOTIFY_EMAIL || '',
+};
+
+function resendEnvVars() {
+  const vars = {};
+  for (const [k, v] of Object.entries(RESEND_ENV)) {
+    if (v) vars[k] = { type: k === 'RESEND_API_KEY' ? 'secret_value' : 'plain_text', value: v };
+  }
+  return vars;
+}
 
 // ---------- HTTP 封装 ----------
 const SPACESHIP_API = 'https://spaceship.dev/api';
@@ -264,7 +278,17 @@ const projLookup = await cf('GET', `/accounts/${CF_ACCOUNT}/pages/projects/${pro
 if (projLookup.status === 200) {
   projectExists = true;
   console.log('  ✓ Pages 项目已存在，跳过创建');
+  // 已有项目：补注入 Resend 环境变量（幂等，未配置密钥时跳过）
+  const rv = resendEnvVars();
+  if (Object.keys(rv).length) {
+    const patchRes = await cf('PATCH', `/accounts/${CF_ACCOUNT}/pages/projects/${projectName}`, {
+      deployment_configs: { production: { env_vars: rv } },
+    }, { tolerant: true });
+    if (patchRes.ok) console.log('  ✓ Resend 环境变量已注入（production）');
+    else console.log('  ⚠️ Resend 环境变量注入失败，可稍后在 CF Dashboard → Settings → Environment variables 手动添加');
+  }
 } else {
+  const rv = resendEnvVars();
   const projRes = await cf('POST', `/accounts/${CF_ACCOUNT}/pages/projects`, {
     name: projectName,
     production_branch: 'main',
@@ -282,10 +306,11 @@ if (projLookup.status === 200) {
       build_command: 'npm run build',
       destination_dir: 'out',
     },
+    ...(Object.keys(rv).length ? { deployment_configs: { production: { env_vars: rv } } } : {}),
   }, { tolerant: true });
 
   if (projRes.status === 200 || projRes.json && projRes.json.success) {
-    console.log('  ✓ Pages 项目已创建（Git 集成，push main 自动构建部署）');
+    console.log(`  ✓ Pages 项目已创建（Git 集成，push main 自动构建部署${Object.keys(rv).length ? '，含 Resend 环境变量' : ''}）`);
   } else {
     const msg = projRes.json && projRes.json.errors ? JSON.stringify(projRes.json.errors) : `HTTP ${projRes.status}`;
     if (String(msg).includes('app') || String(msg).toLowerCase().includes('install')) {

@@ -81,6 +81,11 @@ jobs:
         run: npm run build:data
 
       - name: Commit and push
+        id: commit
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_NOTIFY_EMAIL: ${{ secrets.RESEND_NOTIFY_EMAIL }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -92,6 +97,20 @@ jobs:
             git commit -m "content: daily article generation $DATE" -m "Total articles: $COUNT"
             git push
             echo "✅ 已推送新文章，CF Git 集成将自动构建部署上线"
+            echo "pushed=1" >> "$GITHUB_OUTPUT"
+            echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+            # Resend 发文报告（配置了 RESEND_API_KEY + RESEND_NOTIFY_EMAIL 才发送）
+            if [[ -n "$RESEND_API_KEY" && -n "$RESEND_NOTIFY_EMAIL" ]]; then
+              FROM_ADDR="${RESEND_FROM:-Article Bot <onboarding@resend.dev>}"
+              ESC_FROM=$(printf '%s' "$FROM_ADDR" | sed 's/"/\\"/g')
+              ESC_BODY=$(printf 'New articles published on %s: total %s articles.' "$DATE" "$COUNT" | sed 's/"/\\"/g')
+              curl -sS -X POST "https://api.resend.com/emails" \
+                -H "Authorization: Bearer $RESEND_API_KEY" \
+                -H "Content-Type: application/json" \
+                -d "{\"from\": \"$ESC_FROM\", \"to\": [\"$RESEND_NOTIFY_EMAIL\"], \"subject\": \"[$(basename $GITHUB_REPOSITORY)] $COUNT articles now live\", \"text\": \"$ESC_BODY\"}" || true
+            fi
           else
             echo "⚠️ 没有生成新文章，跳过提交"
+            echo "pushed=0" >> "$GITHUB_OUTPUT"
           fi
