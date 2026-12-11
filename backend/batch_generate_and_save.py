@@ -135,13 +135,14 @@ Format: IMAGE_KEYWORD: [your suggested search phrase]
 Generate the complete article now."""
 
             response = self.client.chat.completions.create(
-                model='deepseek-chat',
+                model='deepseek-flash',
                 messages=[
                     {'role': 'system', 'content': f"You are an expert {category['name']} reviewer with 10 years of experience."},
                     {'role': 'user', 'content': prompt}
                 ],
                 temperature=0.8,
-                max_tokens=3500
+                max_tokens=3500,
+                extra_body={'thinking': {'type': 'disabled'}},
             )
 
             if response.choices:
@@ -229,13 +230,14 @@ Format: IMAGE_KEYWORD: [your suggested search phrase]
 Generate the complete article now."""
 
             response = self.client.chat.completions.create(
-                model="deepseek-chat",
+                model="deepseek-flash",
                 messages=[
                     {'role': 'system', 'content': f"You are an expert {category['name']} reviewer. Create ORIGINAL content based on reference material."},
                     {'role': 'user', 'content': prompt}
                 ],
                 temperature=0.7,
-                max_tokens=4000
+                max_tokens=4000,
+                extra_body={'thinking': {'type': 'disabled'}},
             )
 
             if response.choices:
@@ -399,7 +401,9 @@ Generate the complete article now."""
                 elif isinstance(value, (int, float)):
                     front_matter += f'{key}: {value}\n'
                 else:
-                    front_matter += f'{key}: "{value}"\n'
+                    # YAML 双引号字符串必须转义反斜杠与双引号（AI 摘要含引号时曾导致解析失败、文章被静默跳过）
+                    escaped = str(value).replace('\\', '\\\\').replace('\"', '\\"')
+                    front_matter += f'{key}: "{escaped}"\n'
             front_matter += "---\n"
 
             with open(filepath, 'w', encoding='utf-8') as f:
