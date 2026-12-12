@@ -31,8 +31,8 @@ name: Daily Article Generation
 
 on:
   schedule:
-    # 每天 UTC 0:00 运行（北京时间 8:00）；脚本内部按阶段策略自动决定是否生成
-    - cron: '0 0 * * *'
+    # 每日 UTC 02:00 运行（北京 10:00）；多站错峰启动避免图源 API 限流；策略自动决定是否生成
+    - cron: '0 2 * * *'
   workflow_dispatch:  # 允许手动触发（与定时行为相同）
 
 permissions:
