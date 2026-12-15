@@ -51,14 +51,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="min-h-screen bg-white">
-      {/* Hero Section */}
+      {/* Hero Section（无配图/占位路径时用统一占位封面，避免空白 hero） */}
       <div className="relative h-[60vh] overflow-hidden">
-        {article.featuredImage && (
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${article.featuredImage})` }}
-          />
-        )}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${article.featuredImage && !article.featuredImage.startsWith('/images/') ? article.featuredImage : '/images/placeholder-cover.svg'})` }}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
           <div className="container mx-auto">

@@ -31,8 +31,8 @@ name: Daily Article Generation
 
 on:
   schedule:
-    # 每日 UTC 02:00 运行（北京 10:00）；多站错峰启动避免图源 API 限流；策略自动决定是否生成
-    - cron: '0 2 * * *'
+    # 降强度（2026-12-15）：每 2 天 UTC 0:00 运行（北京时间 8:00）；初始化期每分类 2 篇（原 4 篇）
+    - cron: '0 0 */2 * *'
   workflow_dispatch:  # 允许手动触发（与定时行为相同）
 
 permissions:

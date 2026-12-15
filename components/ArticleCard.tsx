@@ -24,6 +24,10 @@ export function ArticleCard({
   className = '',
 }: ArticleCardProps) {
   const readingTime = Math.max(1, Math.ceil(article.content.length / 400));
+  // 无配图或占位路径 → 统一占位封面（public/images/placeholder-cover.svg）
+  const imgSrc = article.featuredImage && !article.featuredImage.startsWith('/images/')
+    ? article.featuredImage
+    : '/images/placeholder-cover.svg';
 
   return (
     <Link
@@ -33,20 +37,12 @@ export function ArticleCard({
       <article className="flex flex-col h-full bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-slate-900/5 hover:-translate-y-1 transition-all duration-300 ease-out">
         {/* 图片区 */}
         <div className="relative aspect-[16/10] overflow-hidden bg-brand-bg">
-          {article.featuredImage && !article.featuredImage.includes('/images/') ? (
-            <img
-              src={article.featuredImage}
-              alt={article.title}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-              loading="lazy"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-bg to-brand-light/40 text-brand-light">
-              <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-          )}
+          <img
+            src={imgSrc}
+            alt={article.title}
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+            loading="lazy"
+          />
 
           {/* 分类章 */}
           <div className="absolute bottom-3 left-3 z-10">
@@ -121,20 +117,12 @@ export function ArticleCardCompact({ article }: { article: Article }) {
     >
       <article className="flex gap-3 p-3 rounded-xl hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all duration-200">
         <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-bg">
-          {article.featuredImage ? (
-            <img
-              src={article.featuredImage}
-              alt={article.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-brand-light">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-          )}
+          <img
+            src={article.featuredImage && !article.featuredImage.startsWith('/images/') ? article.featuredImage : '/images/placeholder-cover.svg'}
+            alt={article.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="font-serif text-sm font-bold text-brand-dark leading-snug group-hover:text-brand-primary transition-colors duration-200 line-clamp-2">

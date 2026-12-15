@@ -93,10 +93,11 @@ class BatchArticleSaver:
 
         # RSS源配置（策略1 的素材来源）
         self.rss_sources = [
-            'https://www.creativebloq.com/feed/',
-            'https://www.smashingmagazine.com/feed/',
-            'https://webdesignerdepot.com/feed/',
-            'https://www.speckyboy.com/feed/'
+            'https://www.theverge.com/rss/index.xml',
+            'https://www.wired.com/feed/rss',
+            'https://techcrunch.com/feed/',
+            'https://www.cnet.com/rss/news/',
+            'https://www.engadget.com/rss.xml'
         ]
 
     # ------------------------------------------------------------------
@@ -275,19 +276,20 @@ Generate the complete article now."""
     # ------------------------------------------------------------------
 
     def find_unique_image(self, keywords, category_slug):
-        """查找并上传图片到R2，返回R2 URL（失败返回空串，前端显示占位图）"""
+        """查找并上传图片到R2，返回R2 URL（链路失败时返回站内占位封面 /images/placeholder-cover.svg，前端渲染兜底）"""
+        PLACEHOLDER = '/images/placeholder-cover.svg'
         try:
             print(f"  🔍 搜索图片: {keywords}")
 
             if not self.image_finder:
-                print(f"  ⚠️  未配置图源，使用占位图")
-                return ''
+                print(f"  ⚠️  未配置图源，使用占位封面")
+                return PLACEHOLDER
 
             images = self.image_finder.search_all_sources(keywords, per_page=20, shuffle=True)
 
             if not images or len(images) == 0:
-                print(f"  ⚠️  未搜到图片，使用占位图")
-                return ''
+                print(f"  ⚠️  未搜到图片，使用占位封面")
+                return PLACEHOLDER
 
             # 智能随机策略：过滤高分辨率 → 优先未使用 → 随机选择
             high_quality_images = [
@@ -339,7 +341,7 @@ Generate the complete article now."""
 
         except Exception as e:
             print(f"  ⚠️  图片获取失败: {str(e)}")
-            return ''
+            return '/images/placeholder-cover.svg'
 
     def upload_to_r2_from_url(self, image_url, keywords, category_slug):
         """从URL下载图片并上传到R2"""
@@ -566,7 +568,7 @@ def decide_generation_plan(current_count):
     可用环境变量覆盖：INIT_TARGET(200) / INIT_ARTICLES_PER_CATEGORY(4)
     """
     init_target = int(os.getenv('INIT_TARGET', '200') or 200)
-    init_per_category = int(os.getenv('INIT_ARTICLES_PER_CATEGORY', '4') or 4)
+    init_per_category = int(os.getenv('INIT_ARTICLES_PER_CATEGORY', '2') or 2)
 
     if current_count < init_target:
         desc = (f"🚀 初始化模式: 每分类生成 {init_per_category} 篇"
