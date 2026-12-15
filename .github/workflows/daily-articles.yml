@@ -31,8 +31,9 @@ name: Daily Article Generation
 
 on:
   schedule:
-    # 降强度（2026-12-15）：每 2 天 UTC 0:00 运行（北京时间 8:00）；初始化期每分类 2 篇（原 4 篇）
-    - cron: '0 0 */2 * *'
+    # 每周一 UTC 0:00（北京时间周一 8:00）；初始化期每分类 1 篇（每周 5 篇/站）
+    # 文章总数 ≥100 后自动降为每 4 周更新 1 篇（脚本内 MAINTAIN_WEEK_INTERVAL 控制）
+    - cron: '0 0 * * 1'
   workflow_dispatch:  # 允许手动触发（与定时行为相同）
 
 permissions:

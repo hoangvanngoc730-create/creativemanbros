@@ -556,27 +556,34 @@ def count_existing_articles(content_dir):
 
 def decide_generation_plan(current_count):
     """
-    阶段化内容策略（返回 per_category / rotate / 计划说明）：
+    阶段化内容策略（2026-12-15 用户定档：每周一次，每分类 1 篇；超 100 篇后月更）：
 
-    阶段一 · 初始化（文章总数 < INIT_TARGET）：
-        每次运行每分类生成 INIT_ARTICLES_PER_CATEGORY 篇（配合每日定时，快速铺满基础内容）
-    阶段二 · 保持（文章总数 >= INIT_TARGET）：
-        每天只生成 1 篇，且每次只更新 1 个分类（分类轮换：按最新文章所属分类取下一个）
+    阶段一 · 初始化（文章总数 < INIT_TARGET=100）：
+        每次运行每分类生成 INIT_ARTICLES_PER_CATEGORY=1 篇（配合每周定时 → 5 篇/周/站）
+    阶段二 · 保持（文章总数 >= 100）：
+        进一步降频：每 4 周生成 1 篇（分类轮换）；非轮值周直接跳过（0 篇）
 
     站点渲染窗口：只加载最新 200 篇（以文章日期为准，scripts/build-data.mjs 控制）
-
-    可用环境变量覆盖：INIT_TARGET(200) / INIT_ARTICLES_PER_CATEGORY(4)
+    可用环境变量覆盖：INIT_TARGET(100) / INIT_ARTICLES_PER_CATEGORY(1) / MAINTAIN_WEEK_INTERVAL(4)
     """
-    init_target = int(os.getenv('INIT_TARGET', '200') or 200)
-    init_per_category = int(os.getenv('INIT_ARTICLES_PER_CATEGORY', '2') or 2)
+    init_target = int(os.getenv('INIT_TARGET', '100') or 100)
+    init_per_category = int(os.getenv('INIT_ARTICLES_PER_CATEGORY', '1') or 1)
+    maintain_weeks = int(os.getenv('MAINTAIN_WEEK_INTERVAL', '4') or 4)
 
     if current_count < init_target:
         desc = (f"🚀 初始化模式: 每分类生成 {init_per_category} 篇"
                 f"（当前 {current_count} 篇 < 目标 {init_target}，还差 {init_target - current_count} 篇）")
         return init_per_category, False, desc
 
-    desc = (f"🔄 保持模式: 今日生成 1 篇（分类轮换，当前 {current_count} 篇，"
-            f"站点渲染最新 {init_target} 篇）")
+    # 保持模式：按 ISO 周号轮空，每 maintain_weeks 周只生成 1 周
+    iso_week = datetime.now().isocalendar()[1]
+    if iso_week % maintain_weeks != 0:
+        desc = (f"😴 保持模式轮空: 文章已达 {current_count} 篇（>= {init_target}），"
+                f"每 {maintain_weeks} 周更新 1 篇，本周（ISO {iso_week}）不生成")
+        return 0, True, desc
+
+    desc = (f"🔄 保持模式: 生成 1 篇（分类轮换，每 {maintain_weeks} 周一次，"
+            f"当前 {current_count} 篇）")
     return 1, True, desc
 
 
@@ -603,12 +610,16 @@ def main():
     try:
         generator = BatchArticleSaver()
 
-        # 阶段化策略：初始化（<200 篇，每分类 4 篇）→ 保持（每天 1 篇，分类轮换）
+        # 阶段化策略：初始化（<100 篇，每分类 1 篇，每周 5 篇）→ 保持（>=100 篇，每 4 周 1 篇）
         current = count_existing_articles(generator.content_dir)
         print(f"📚 当前文章总数: {current}")
         per_category, rotate, plan = decide_generation_plan(current_count=current)
         print(plan)
         sys.stdout.flush()
+
+        if per_category <= 0:
+            print("✅ 本轮按计划跳过生成，退出")
+            return
 
         if rotate:
             category = pick_rotating_category(generator.categories, generator.content_dir)
