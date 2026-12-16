@@ -8,7 +8,7 @@ date: "2026-12-04"
 tags: ["free tools", "design software", "review"]
 rating: 4.2
 price: "£0"
-featuredImage: "https://images.unsplash.com/photo-1716471330463-f475b00f0506?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwyfHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwwfDB8fHwxNzk2OTE4ODY3fDA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop"
+featuredImage: "https://img.theweeklyfind.site/articles/design-tool-reviews/seed_d938bda96c.jpg"
 ---
 
 # Best Free Design Tools: What's Genuinely Usable in 2026

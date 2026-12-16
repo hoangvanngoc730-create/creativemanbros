@@ -6,7 +6,7 @@ category: "branding-guides"
 author: "The Bros, Creative Man Bros"
 date: "2026-12-03"
 tags: ["logo", "brief", "branding", "guide"]
-featuredImage: "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwwfDB8fHwxNzk2OTE4ODY3fDA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop"
+featuredImage: "https://img.theweeklyfind.site/articles/branding-guides/seed_0301840635.jpg"
 ---
 
 # How to Write a Logo Design Brief (That Gets Results)

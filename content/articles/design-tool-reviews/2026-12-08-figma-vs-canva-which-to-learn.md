@@ -7,7 +7,7 @@ author: "The Bros, Creative Man Bros"
 date: "2026-12-08"
 tags: ["figma", "canva", "design tools", "comparison"]
 rating: 4.5
-featuredImage: "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwxfHxncmFwaGljJTIwZGVzaWduJTIwd29ya3NwYWNlfGVufDB8MHx8fDE3OTY5MTczNDR8MA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop"
+featuredImage: "https://img.theweeklyfind.site/articles/design-tool-reviews/seed_3b49458cf2.jpg"
 pinned: true
 ---
 

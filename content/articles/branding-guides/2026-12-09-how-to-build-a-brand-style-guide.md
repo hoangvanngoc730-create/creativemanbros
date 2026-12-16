@@ -6,7 +6,7 @@ category: "branding-guides"
 author: "The Bros, Creative Man Bros"
 date: "2026-12-09"
 tags: ["branding", "style guide", "identity", "tutorial"]
-featuredImage: "https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwyfHxncmFwaGljJTIwZGVzaWduJTIwd29ya3NwYWNlfGVufDB8MHx8fDE3OTY5MTczNDR8MA&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop"
+featuredImage: "https://img.theweeklyfind.site/articles/branding-guides/seed_c64d033c5e.jpg"
 ---
 
 # How to Build a Brand Style Guide from Scratch

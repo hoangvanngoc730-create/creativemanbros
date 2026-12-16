@@ -6,7 +6,7 @@ category: "typography-guides"
 author: "The Bros, Creative Man Bros"
 date: "2026-12-01"
 tags: ["typography", "fonts", "pairing", "guide"]
-featuredImage: "https://images.unsplash.com/photo-1581080247486-57989c1f14ab?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwxfHx0eXBvZ3JhcGh5JTIwbGV0dGVycHJlc3N8ZW58MHwwfHx8MTc5NjkyMTg5N3ww&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop"
+featuredImage: "https://img.theweeklyfind.site/articles/typography-guides/seed_0ae025c1bd.jpg"
 ---
 
 # Font Pairing: The Combinations That Always Work

@@ -6,7 +6,7 @@ category: "portfolio-guides"
 author: "The Bros, Creative Man Bros"
 date: "2026-12-02"
 tags: ["portfolio", "career", "guide"]
-featuredImage: "https://images.unsplash.com/photo-1631530515498-401ec312c99b?ixid=M3w5MTI3MjB8MHwxfHNlYXJjaHwyfHx0eXBvZ3JhcGh5JTIwbGV0dGVycHJlc3N8ZW58MHwwfHx8MTc5NjkyMTg5N3ww&ixlib=rb-4.1.0&w=1600&q=80&auto=format&fit=crop"
+featuredImage: "https://img.theweeklyfind.site/articles/portfolio-guides/seed_d03c4af568.jpg"
 ---
 
 # Building a Portfolio That Gets You Hired
