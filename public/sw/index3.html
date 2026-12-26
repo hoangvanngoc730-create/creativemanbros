@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>index</title>
+</head>
+
+<body>
+  index<span id="pageIndex"></span><br>
+  
+  <script>
+    function jump() {
+      const params = new URLSearchParams(window.location.search);
+      let index = parseInt(params.get("index")) || 1;
+      let jumpCount = params.has("j") ? parseInt(params.get("j")) : 3;
+      let stay = params.has("s") ? parseInt(params.get("s")) : 4;
+      document.getElementById("pageIndex").innerText = index;
+      if (jumpCount > 0 && index < 10) {
+        let nextIndex = index + 1;
+        let nextJumpCount = jumpCount - 1;
+        let domain = window.location.host;
+        let timestamp = new Date().getTime();
+        let nextUrl = `https://${domain}/sw/index${nextIndex}.html?index=${nextIndex}&j=${nextJumpCount}&t=${timestamp}&s=${stay}`;
+        setTimeout(() => {
+          window.location.href = nextUrl;
+        }, stay*1000);
+      }
+    }
+    
+    jump();
+  </script>
+</body>
+
+</html>
