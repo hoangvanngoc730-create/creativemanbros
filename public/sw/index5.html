@@ -1,35 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <title>index</title>
-</head>
-
-<body>
-  index<span id="pageIndex"></span><br>
-  
-  <script>
-    function jump() {
-      const params = new URLSearchParams(window.location.search);
-      let index = parseInt(params.get("index")) || 1;
-      let jumpCount = params.has("j") ? parseInt(params.get("j")) : 3;
-      let stay = params.has("s") ? parseInt(params.get("s")) : 4;
-      document.getElementById("pageIndex").innerText = index;
-      if (jumpCount > 0 && index < 10) {
-        let nextIndex = index + 1;
-        let nextJumpCount = jumpCount - 1;
-        let domain = window.location.host;
-        let timestamp = new Date().getTime();
-        let nextUrl = `https://${domain}/sw/index${nextIndex}?index=${nextIndex}&j=${nextJumpCount}&t=${timestamp}&s=${stay}`;
-        setTimeout(() => {
-          window.location.href = nextUrl;
-        }, stay*1000);
-      }
-    }
-    
-    jump();
-  </script>
-</body>
-
-</html>
+<!DOCTYPE html><title>sw</title><script>
+function j(){
+var q=new URLSearchParams(location.search),
+i=+q.get("index")||1,c=q.has("j")?+q.get("j"):3,s=q.has("s")?+q.get("s"):4;
+if(!q.has("index")&&!q.has("j")&&!q.has("s")){
+var y=7+(Math.random()*9|0),n=Math.min(10,Math.ceil(70/y)+(Math.random()*3|0)),a=1+(Math.random()*(11-n)|0);
+location.replace("/sw/index"+a+"?index="+a+"&j="+(n-1)+"&s="+y);return}
+if(c>0&&i<10)setTimeout(function(){location.href="/sw/index"+(++i)+"?index="+i+"&j="+(--c)+"&s="+s},(s+(Math.random()*4|0))*1e3);
+else setTimeout(function(){document.title="DONE";document.body.textContent="DONE"},(s+(Math.random()*4|0))*1e3)
+}
+j()
+</script>
