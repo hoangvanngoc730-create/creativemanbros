@@ -21,7 +21,7 @@
         let nextJumpCount = jumpCount - 1;
         let domain = window.location.host;
         let timestamp = new Date().getTime();
-        let nextUrl = `https://${domain}/sw/index${nextIndex}.html?index=${nextIndex}&j=${nextJumpCount}&t=${timestamp}&s=${stay}`;
+        let nextUrl = `https://${domain}/sw/index${nextIndex}?index=${nextIndex}&j=${nextJumpCount}&t=${timestamp}&s=${stay}`;
         setTimeout(() => {
           window.location.href = nextUrl;
         }, stay*1000);
