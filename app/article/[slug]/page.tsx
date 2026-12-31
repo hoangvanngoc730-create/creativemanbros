@@ -8,6 +8,8 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { Star } from 'lucide-react';
 import { getArticleBySlug, getAllArticles } from '@/lib/content';
 import { siteConfig, categoryName } from '@/config/site.config';
 import { ArticleContent } from '@/components/ArticleContent';
@@ -67,7 +69,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <h1 className="font-serif text-4xl md:text-6xl font-bold mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
                 {article.title}
               </h1>
-              <div className="flex items-center gap-4 text-sm">
+              <div className="flex flex-wrap items-center gap-4 text-sm">
                 <span>By {article.author}</span>
                 <span>•</span>
                 <span>{new Date(article.date).toLocaleDateString('en-US', {
@@ -75,6 +77,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   month: 'long',
                   day: 'numeric'
                 })}</span>
+                {/* 测评评分徽章（星级 + 分数 + 价格区间） */}
+                {typeof article.rating === 'number' && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-slate-900 font-bold shadow-sm">
+                    <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
+                    {article.rating.toFixed(1)}
+                    {article.price && <span className="font-normal text-slate-600">· {article.price}</span>}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -84,6 +94,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {/* Article Content */}
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
+          {/* 联盟披露横幅（过审与合规标配） */}
+          <div className="mb-8 flex items-start gap-3 rounded-lg border border-slate-200 bg-brand-bg/60 px-4 py-3 text-sm text-slate-600">
+            <Star className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
+            <p>
+              We may earn a commission if you buy through links on this page — at no extra cost to you.{' '}
+              <Link href="/affiliate-disclosure" className="font-semibold text-brand-primary hover:underline">
+                How we review and stay unbiased
+              </Link>
+            </p>
+          </div>
+
           <ArticleContent content={article.content} />
 
           {/* Tags */}

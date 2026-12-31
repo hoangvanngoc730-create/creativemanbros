@@ -79,6 +79,11 @@ export function SiteFooter({ site }: SiteFooterProps) {
                   Privacy Policy
                 </Link>
               </li>
+              <li>
+                <Link href="/affiliate-disclosure" className="text-white/70 hover:text-white transition-colors">
+                  Affiliate Disclosure
+                </Link>
+              </li>
             </ul>
           </div>
 

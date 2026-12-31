@@ -42,14 +42,30 @@ BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(BACKEND_DIR)
 
 
-def load_categories():
-    """从 backend/categories.json 加载分类配置（与 site.config.ts 的分类 slug 对应）"""
+def load_site_config():
+    """加载站点配置（backend/categories.json）
+
+    新结构（dict）：{ market, industry, rss_sources, categories: [...] }
+    旧结构（list）：仅分类数组，market/industry/RSS 用默认值
+    """
     path = os.path.join(BACKEND_DIR, 'categories.json')
     with open(path, 'r', encoding='utf-8') as f:
-        categories = json.load(f)
+        data = json.load(f)
+
+    if isinstance(data, dict):
+        categories = data.get('categories', [])
+        meta = {
+            'market': data.get('market', 'UK'),
+            'industry': data.get('industry', 'consumer products'),
+            'rss_sources': data.get('rss_sources', []),
+        }
+    else:
+        categories = data
+        meta = {'market': 'UK', 'industry': 'consumer products', 'rss_sources': []}
+
     if not categories:
         raise ValueError("backend/categories.json 为空，请至少配置一个分类")
-    return categories
+    return categories, meta
 
 
 class BatchArticleSaver:
@@ -75,13 +91,15 @@ class BatchArticleSaver:
             print("⚠️  以无图模式运行（featuredImage 留空，前端显示占位图）")
             self.image_finder = None
 
-        # 分类与选题关键词
-        self.categories = load_categories()
+        # 分类与站点元信息（行业/目标市场/行业 RSS 源）
+        self.categories, self.site_meta = load_site_config()
+        self.market = self.site_meta['market']
+        self.industry = self.site_meta['industry']
 
         # 文章署名（可选）
         self.author = os.getenv('SITE_AUTHOR', 'Editorial Team')
 
-        # 可选：卡片展示的评分/价格（不配置则不显示）
+        # 可选：卡片展示的评分/价格（不配置则由 AI 每篇独立生成）
         self.default_rating = os.getenv('ARTICLE_RATING')
         self.default_price = os.getenv('ARTICLE_PRICE')
 
@@ -91,8 +109,8 @@ class BatchArticleSaver:
         # 跟踪已使用的图片URL，避免重复
         self.used_images = set()
 
-        # RSS源配置（策略1 的素材来源）
-        self.rss_sources = [
+        # RSS源配置（策略1 的素材来源）：优先站点 categories.json 的行业源
+        self.rss_sources = self.site_meta['rss_sources'] or [
             'https://www.theverge.com/rss/index.xml',
             'https://www.wired.com/feed/rss',
             'https://techcrunch.com/feed/',
@@ -107,31 +125,32 @@ class BatchArticleSaver:
     def generate_article_with_ai(self, category, keywords):
         """DeepSeek 直接生成文章，返回内容和图片搜索关键词"""
         try:
-            year = datetime.now().year
-            prompt = f"""You are a professional product reviewer. Write a comprehensive, original review article for a consumer content site.
+            prompt = f"""You are a veteran product reviewer and comparison shopper. Write an original, in-depth review article for a consumer review website.
 
+Website industry: {self.industry}
 Category: {category['name']}
-Topic: {keywords}
-Year: {year}
+Topic/angle: {keywords}
+Target market: {self.market} (use {self.market} spelling, currency and shopping context)
 
-Requirements:
-1. Create a 1500-2000 word in-depth review
-2. Use professional yet accessible English
-3. Include these sections:
-   - Introduction (150 words)
-   - Top 3 Product Recommendations with detailed reviews
-   - Key Features to Consider (with comparison table)
-   - Pros & Cons
-   - Buying Guide (who should buy, budget considerations)
-   - Conclusion & Final Verdict
-4. Include a technical specifications table using Markdown
-5. Target US audience
-6. Use realistic {year} pricing estimates
-7. Format in clean Markdown
-8. Make it SEO-friendly with natural keyword usage
+Structure (clean Markdown, 1500-2000 words):
+1. H1 title — a specific, search-friendly review or comparison title (e.g. "Best X for Y" / "X vs Y: Which Should You Buy")
+2. Introduction (~150 words) — what this covers, who it's for, how we judge value
+3. Top 3 Product Recommendations — H2 per product: detailed assessment (performance, build, running costs), realistic price range
+4. Comparison table (Markdown table) — key specs, features and prices side by side
+5. Pros & Cons — bullet lists
+6. Buying Guide — who should buy what, budget tiers, what to avoid
+7. Conclusion & Final Verdict — one clear overall recommendation
 
-After the article, on a separate line, provide an optimal image search keyword for this article.
-Format: IMAGE_KEYWORD: [your suggested search phrase]
+Hard rules:
+- EVERGREEN content: do NOT mention any specific year, month, season, "latest" or current events
+- No dates, no model-year references, no "as of writing"
+- Honest, specific and practical; write like you have hands-on experience with the products
+- Target {self.market} audience with realistic local pricing
+
+After the article, output these three lines (required, each on its own line):
+RATING: <overall score out of 5, one decimal, e.g. 4.6>
+PRICE: <typical price range, e.g. "£299-£499">
+IMAGE_KEYWORD: <best image search phrase for this article>
 
 Generate the complete article now."""
 
@@ -200,33 +219,35 @@ Generate the complete article now."""
 
             year = datetime.now().year
             # 用AI改写这篇文章
-            prompt = f"""You are a professional product reviewer. Rewrite the following article into an original, SEO-optimized product review.
+            prompt = f"""You are a veteran product reviewer. Rewrite the following reference material into an ORIGINAL, in-depth product review for a consumer review website.
 
+Website industry: {self.industry}
 Category: {category['name']}
-Topic: {keywords}
+Topic/angle: {keywords}
+Target market: {self.market} (use {self.market} spelling, currency and shopping context)
 
-Original Article (for reference only - create ORIGINAL content):
+Reference material (use for facts and angles only — do NOT copy phrasing):
 Title: {best_article['title']}
 Summary: {best_article['summary']}
 
-Requirements:
-1. Create a 1500-2000 word ORIGINAL in-depth review (do not copy the original)
-2. Use professional yet accessible English
-3. Include these sections:
-   - Introduction (150 words)
-   - Top 3 Product Recommendations with detailed reviews
-   - Key Features to Consider (with comparison table)
-   - Pros & Cons
-   - Buying Guide (who should buy, budget considerations)
-   - Conclusion & Final Verdict
-4. Include a technical specifications table using Markdown
-5. Target US audience
-6. Use realistic {year} pricing estimates
-7. Format in clean Markdown
-8. Make it SEO-friendly with natural keyword usage
+Structure (clean Markdown, 1500-2000 words):
+1. H1 title — a specific, search-friendly review or comparison title
+2. Introduction (~150 words) — what this covers, who it's for
+3. Top 3 Product Recommendations — H2 per product with detailed assessment and realistic price range
+4. Comparison table (Markdown table) — key specs, features and prices side by side
+5. Pros & Cons — bullet lists
+6. Buying Guide — who should buy what, budget tiers, what to avoid
+7. Conclusion & Final Verdict — one clear overall recommendation
 
-After the article, on a separate line, provide an optimal image search keyword for this article.
-Format: IMAGE_KEYWORD: [your suggested search phrase]
+Hard rules:
+- ORIGINAL content only (reference is for facts, not phrasing)
+- EVERGREEN: do NOT mention any specific year, month, season, "latest" or current events
+- Target {self.market} audience with realistic local pricing
+
+After the article, output these three lines (required, each on its own line):
+RATING: <overall score out of 5, one decimal, e.g. 4.6>
+PRICE: <typical price range, e.g. "£299-£499">
+IMAGE_KEYWORD: <best image search phrase for this article>
 
 Generate the complete article now."""
 
@@ -254,14 +275,57 @@ Generate the complete article now."""
             return None
 
     def _split_content_and_keyword(self, content, fallback_keyword):
-        """从 AI 输出中分离正文和图片搜索关键词"""
+        """从 AI 输出中分离正文与评测元数据（评分/价格/图片关键词），元数据行不留在正文里"""
+        import re
+
+        rating = None
+        price = None
         image_keyword = fallback_keyword
+
+        # RATING: 4.6（钳制到 3.4-4.9，低于 3.4 的差评不利于导购站观感）
+        m = re.search(r'^RATING:\s*([0-9](?:\.\d+)?)\s*$', content, re.MULTILINE)
+        if m:
+            try:
+                rating = max(3.4, min(4.9, round(float(m.group(1)), 1)))
+            except ValueError:
+                rating = None
+            content = content.replace(m.group(0) + '\n', '').replace(m.group(0), '')
+
+        # PRICE: £299-£499
+        m = re.search(r'^PRICE:\s*(.+?)\s*$', content, re.MULTILINE)
+        if m:
+            price = m.group(1).strip()[:40]
+            content = content.replace(m.group(0) + '\n', '').replace(m.group(0), '')
+
+        # IMAGE_KEYWORD: xxx（原有的图片关键词协议）
         if 'IMAGE_KEYWORD:' in content:
             parts = content.split('IMAGE_KEYWORD:')
-            content = parts[0].strip()
+            content = parts[0]
             if len(parts) > 1 and parts[1].strip():
                 image_keyword = parts[1].strip()
-        return {'content': content, 'image_keyword': image_keyword}
+
+        return {
+            'content': content.strip(),
+            'image_keyword': image_keyword,
+            'rating': rating,
+            'price': price,
+        }
+
+    def _backfill_date(self):
+        """发布日期回填：随机分布到过去 3-24 个月（近密远疏），让时间线像长期运营的站点
+
+        分布：0-3 月 30% / 4-12 月 40% / 13-24 月 30%
+        """
+        from datetime import timedelta
+        r = random.random()
+        if r < 0.3:
+            delta_days = random.randint(4, 90)
+        elif r < 0.7:
+            delta_days = random.randint(91, 365)
+        else:
+            delta_days = random.randint(366, 730)
+        d = datetime.now() - timedelta(days=delta_days)
+        return d.strftime('%Y-%m-%d')
 
     def extract_title_from_content(self, content):
         """从AI生成的内容中提取标题"""
@@ -390,7 +454,8 @@ Generate the complete article now."""
             category_dir = os.path.join(self.content_dir, metadata['category'])
             os.makedirs(category_dir, exist_ok=True)
 
-            date_str = datetime.now().strftime('%Y-%m-%d')
+            # 文件名日期与 frontmatter 一致（回填后的历史日期）
+            date_str = metadata.get('date') or datetime.now().strftime('%Y-%m-%d')
             filename = f"{date_str}-{metadata['slug']}.md"
             filepath = os.path.join(category_dir, filename)
 
@@ -493,15 +558,26 @@ Generate the complete article now."""
                 'excerpt': excerpt,
                 'category': category['slug'],
                 'author': self.author,
-                'date': datetime.now().strftime('%Y-%m-%d'),
-                'tags': [category['slug'], 'review', str(datetime.now().year), 'buying-guide'],
-                'rating': float(self.default_rating) if self.default_rating else None,
-                'price': self.default_price,
+                # 发布日期回填到过去 3-24 个月（时间线像长期运营站点）
+                'date': self._backfill_date(),
+                'tags': [category['slug'], 'review', 'comparison', 'buying-guide'],
+                # 评分/价格：优先 AI 每篇独立生成值，环境变量兜底
+                'rating': ai_result.get('rating') or (float(self.default_rating) if self.default_rating else None),
+                'price': ai_result.get('price') or self.default_price,
             }
 
             # 查找唯一图片（使用AI生成的关键词）
             print(f"🖼️  正在搜索唯一图片... (关键词: {image_search_keyword})")
             image_url = self.find_unique_image(image_search_keyword, category['slug'])
+
+            # 首搜失败（占位封面）→ 用分类通用关键词降级重搜，控制占位图出现率
+            if not image_url or image_url == '/images/placeholder-cover.svg':
+                fallback_kw = f"{self.industry} {category['name'].lower()}"
+                print(f"  🔄 首搜无图，降级重搜... (关键词: {fallback_kw})")
+                retry_url = self.find_unique_image(fallback_kw, category['slug'])
+                if retry_url and retry_url != '/images/placeholder-cover.svg':
+                    image_url = retry_url
+
             if image_url:
                 metadata['featuredImage'] = image_url
 

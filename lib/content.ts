@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 文章内容工具函数
  * 运行时通过 fs 读取预生成的 JSON，避免 38MB 数据被内联进每个路由的 server bundle
  * 每个进程只读取并解析一次，后续全部走内存缓存
@@ -18,6 +18,8 @@ export interface Article {
   featuredImage: string;
   excerpt: string;
   content: string;
+  rating?: number;
+  price?: string;
   pinned?: boolean;
 }
 

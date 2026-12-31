@@ -18,35 +18,34 @@ export const siteConfig: SiteConfig = {
       id: 'category-1',
       name: 'Design Tool Reviews',
       slug: 'design-tool-reviews',
-      description: 'Design Tool Reviews articles and buying advice',
+      description: 'Hands-on reviews of the design tools you use daily',
     },
     {
       id: 'category-2',
-      name: 'Branding Guides',
-      slug: 'branding-guides',
-      description: 'Branding Guides articles and buying advice',
+      name: 'Tool Comparisons',
+      slug: 'design-tool-comparisons',
+      description: 'Design tools compared feature by feature',
     },
     {
       id: 'category-3',
-      name: 'Creative Inspiration',
-      slug: 'inspiration',
-      description: 'Creative Inspiration articles and buying advice',
+      name: 'Branding Guides',
+      slug: 'branding-guides',
+      description: 'Building a brand identity without the agency bill',
     },
     {
       id: 'category-4',
       name: 'Typography Guides',
       slug: 'typography-guides',
-      description: 'Typography Guides articles and buying advice',
+      description: 'Choosing and pairing fonts like a pro',
     },
     {
       id: 'category-5',
       name: 'Portfolio Guides',
       slug: 'portfolio-guides',
-      description: 'Portfolio Guides articles and buying advice',
+      description: 'Portfolio platforms and presentation compared',
     },
   ],
 };
-
 
 /** 分类 slug → 展示名（文章卡片/标签等处避免直接显示 slug） */
 export function categoryName(slug: string): string {

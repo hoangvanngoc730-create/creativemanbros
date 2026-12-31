@@ -23,8 +23,8 @@ export const homepageConfig = {
   },
 
   categoryMapping: {
-    destinations: ["design-tool","review"],
-    guides: ["branding","guide"],
+    destinations: ["design-tool","comparison","review"],
+    guides: ["guide","branding","typography","portfolio"],
   },
 
   autoDetection: {
@@ -34,27 +34,27 @@ export const homepageConfig = {
   },
 
   copy: {
-    heroSubtitle: 'Design Tools & Branding Guides',
-    heroFallbackDescription: 'Creative software compared and branding advice from working designers.',
-    heroCtaText: 'Read More',
+    heroSubtitle: 'Trusted Reviews & Honest Verdicts',
+    heroFallbackDescription: 'Independent reviews and comparisons from Creative Man Bros.',
+    heroCtaText: 'Read The Review',
 
-    featuredEyebrow: 'Studio Notes',
-    featuredTitle: 'Fresh From The Studio',
+    featuredEyebrow: "What's Hot",
+    featuredTitle: 'Featured Reviews',
 
-    destinationsEyebrow: 'Tools',
-    destinationsTitle: 'Design Tool Reviews',
-    destinationsSubtitle: 'Creative software and apps, compared',
+    destinationsEyebrow: 'Head-to-Head',
+    destinationsTitle: 'Comparisons & Verdicts',
+    destinationsSubtitle: 'Tool Comparisons tested side by side, priced honestly',
 
-    guidesEyebrow: 'Craft',
-    guidesTitle: 'Branding Guides',
+    guidesEyebrow: 'Decide',
+    guidesTitle: 'Buying Guides',
 
-    latestEyebrow: 'New',
-    latestTitle: 'Latest Design Articles',
+    latestEyebrow: 'Fresh',
+    latestTitle: 'Latest Reviews & Comparisons',
 
-    emptyStateTitle: 'Sketching New Guides',
-    emptyStateDescription: 'The studio is working on fresh tool reviews and branding guides.',
+    emptyStateTitle: 'Reviews In Progress',
+    emptyStateDescription: 'Our review bench is working on the next batch of comparisons.',
 
-    newsletterTitle: 'Stay Creative',
-    newsletterDescription: 'Tool reviews and branding tips for makers and designers',
+    newsletterTitle: 'Don\'t Buy The Wrong One',
+    newsletterDescription: 'Weekly verdicts, price checks and new comparisons',
   },
 };

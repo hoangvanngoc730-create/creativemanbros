@@ -1,59 +1,66 @@
-[
-  {
-    "slug": "design-tool-reviews",
-    "name": "Design Tool Reviews",
-    "keywords": [
-      "best logo maker",
-      "design software comparison",
-      "figma vs canva",
-      "font manager review",
-      "prototyping tools compared",
-      "creative app review"
-    ]
-  },
-  {
-    "slug": "branding-guides",
-    "name": "Branding Guides",
-    "keywords": [
-      "brand identity guide",
-      "logo design tips",
-      "brand style guide",
-      "color palette guide",
-      "small business branding",
-      "typography basics"
-    ]
-  },
-  {
-    "slug": "inspiration",
-    "name": "Creative Inspiration",
-    "keywords": [
-      "design trends 2026",
-      "portfolio ideas",
-      "creative workflow tips",
-      "mood board guide",
-      "typography inspiration"
-    ]
-  },
-  {
-    "slug": "typography-guides",
-    "name": "Typography Guides",
-    "keywords": [
-      "font pairing guide",
-      "typography basics",
-      "best free fonts",
-      "font hierarchy design",
-      "typeface selection guide"
-    ]
-  },
-  {
-    "slug": "portfolio-guides",
-    "name": "Portfolio Guides",
-    "keywords": [
-      "how to build a portfolio",
-      "portfolio design tips",
-      "creative portfolio examples",
-      "case study portfolio",
-      "freelance portfolio guide"
-    ]
-  }
-]
+{
+  "market": "UK",
+  "industry": "design tools and creative software",
+  "rss_sources": [
+    "https://www.creativebloq.com/feed",
+    "https://www.smashingmagazine.com/feed/",
+    "https://speckyboy.com/feed/"
+  ],
+  "categories": [
+    {
+      "slug": "design-tool-reviews",
+      "name": "Design Tool Reviews",
+      "keywords": [
+        "design tool honest review",
+        "figma alternatives review",
+        "best design software value",
+        "illustration app review",
+        "design tool worth the subscription"
+      ]
+    },
+    {
+      "slug": "design-tool-comparisons",
+      "name": "Tool Comparisons",
+      "keywords": [
+        "figma vs sketch comparison",
+        "adobe vs affinity comparison",
+        "canva vs figma comparison",
+        "free vs paid design tools",
+        "design tool pricing compared"
+      ]
+    },
+    {
+      "slug": "branding-guides",
+      "name": "Branding Guides",
+      "keywords": [
+        "brand identity guide",
+        "logo design guide",
+        "brand colours guide",
+        "small business branding",
+        "diy branding checklist"
+      ]
+    },
+    {
+      "slug": "typography-guides",
+      "name": "Typography Guides",
+      "keywords": [
+        "font pairing guide",
+        "best google fonts",
+        "typography for beginners",
+        "licensing fonts explained",
+        "display vs body fonts"
+      ]
+    },
+    {
+      "slug": "portfolio-guides",
+      "name": "Portfolio Guides",
+      "keywords": [
+        "portfolio platform comparison",
+        "best portfolio website builder",
+        "portfolio case study guide",
+        "pdf vs web portfolio",
+        "portfolio review checklist"
+      ]
+    }
+  ]
+}
