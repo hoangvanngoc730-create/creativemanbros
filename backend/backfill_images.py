@@ -10,6 +10,7 @@
 import os
 import sys
 import re
+import random
 from dotenv import load_dotenv
 
 if sys.platform == 'win32':
@@ -25,6 +26,30 @@ from smart_image_finder import SmartImageFinder
 
 PLACEHOLDER = '/images/placeholder-cover.svg'
 ARTICLES_DIR = os.path.join(REPO_ROOT, 'content', 'articles')
+
+
+def pick_stock_image(finder, category_slug, articles_dir=None):
+    """库存图复用（不依赖图源 API，无限流）：扫本站文章的 R2 图，优先同分类，无则全站
+    注：R2 桶为多站共享（key 无站前缀），故从本站 frontmatter 取图保证行业相关性"""
+    urls = []
+    base = articles_dir or ARTICLES_DIR
+    for root, _dirs, files in os.walk(base):
+        for name in files:
+            if not name.endswith('.md'):
+                continue
+            try:
+                with open(os.path.join(root, name), 'r', encoding='utf-8') as f:
+                    head = f.read(3000)
+            except OSError:
+                continue
+            m = re.search(r'^featuredImage:\s*"?((?:https?://|/)[^"\n]+)"?$', head, re.MULTILINE)
+            if m and 'img.theweeklyfind' in m.group(1):
+                urls.append((os.path.basename(root), m.group(1)))
+    if not urls:
+        return None
+    same_cat = [u for c, u in urls if c == category_slug]
+    pool = same_cat if same_cat else [u for _, u in urls]
+    return random.choice(pool)
 
 
 def main():
@@ -57,31 +82,45 @@ def main():
 
             if not url:
                 # 手动降级：搜索 + 取第一张上传；标题词搜不到时用分类通用词重搜
+                imgs = []
                 for kw in (keyword, f'{os.environ.get("BACKFILL_FALLBACK", "product review")} {category.replace("-", " ")}'):
                     images = finder.search_all_sources(kw, per_page=10) or []
                     imgs = [i for i in images if i.get('width', 0) >= 1000] or images
                     if imgs:
                         break
                 if not imgs:
-                    print(f"    ✗ 无图可补")
-                    continue
-                import requests, tempfile, hashlib
-                from datetime import datetime
-                img = imgs[0]
-                resp = requests.get(img['urls']['regular'], timeout=30)
-                if resp.status_code != 200:
-                    print(f"    ✗ 下载失败 HTTP {resp.status_code}")
-                    continue
-                h = hashlib.md5(f"{keyword}_{datetime.now().timestamp()}".encode()).hexdigest()[:12]
-                key = f"articles/{category}/backfill_{h}.jpg"
-                with tempfile.NamedTemporaryFile(delete=False, suffix='.jpg') as tf:
-                    tf.write(resp.content)
-                    tmp = tf.name
-                url = finder.upload_to_r2(tmp, key)
-                try:
-                    os.remove(tmp)
-                except OSError:
-                    pass
+                    # 第三层兜底：R2 库存图复用（Unsplash 403 限流/无结果时）
+                    stock = pick_stock_image(finder, category)
+                    if stock:
+                        url = stock
+                        print(f"    ♻ 库存图复用: {stock.split('/')[-1]}")
+                    if not url:
+                        print(f"    ✗ 无图可补")
+                        continue
+                else:
+                    import requests, tempfile, hashlib
+                    from datetime import datetime
+                    img = imgs[0]
+                    resp = requests.get(img['urls']['regular'], timeout=30)
+                    if resp.status_code != 200:
+                        stock = pick_stock_image(finder, category)
+                        if stock:
+                            url = stock
+                            print(f"    ♻ 库存图复用: {stock.split('/')[-1]}")
+                        if not url:
+                            print(f"    ✗ 下载失败 HTTP {resp.status_code}")
+                            continue
+                    else:
+                        h = hashlib.md5(f"{keyword}_{datetime.now().timestamp()}".encode()).hexdigest()[:12]
+                        key = f"articles/{category}/backfill_{h}.jpg"
+                        with tempfile.NamedTemporaryFile(delete=False, suffix='.jpg') as tf:
+                            tf.write(resp.content)
+                            tmp = tf.name
+                        url = finder.upload_to_r2(tmp, key)
+                        try:
+                            os.remove(tmp)
+                        except OSError:
+                            pass
 
             if url:
                 if needs_insert:
