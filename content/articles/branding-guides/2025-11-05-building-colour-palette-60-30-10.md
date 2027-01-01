@@ -1,7 +1,7 @@
 ---
 title: "Building a Colour Palette: The 60-30-10 Method"
 slug: "building-colour-palette-60-30-10"
-excerpt: "Why most amateur palettes feel wrong (too many equal citizens) and the one interior-design rule that fixes brands, decks and websites alike — with worked examples."
+excerpt: "Why most amateur palettes feel wrong (too many equal citizens and the one interior-design rule that fixes brands, decks and websites alike — with worked examples."
 category: "branding-guides"
 author: "The Bros, Creative Man Bros"
 date: "2025-11-05"

@@ -1,5 +1,5 @@
 ---
-title: "Best Free Design Tools: What's Genuinely Usable in 2026"
+title: "Best Free Design Tools: What's Genuinely Usable"
 slug: "best-free-design-tools-2026"
 excerpt: "The free tier of design software has stopped being a demo — we rate the tools that handle real client work, and where each one still hits its ceiling."
 category: "design-tool-reviews"

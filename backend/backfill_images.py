@@ -40,8 +40,9 @@ def main():
                 raw = f.read()
 
             m = re.search(r'^featuredImage:\s*"?([^"\n]+)"?$', raw, re.MULTILINE)
-            if not m or PLACEHOLDER not in m.group(1):
+            if m and PLACEHOLDER not in m.group(1):
                 continue
+            needs_insert = not m  # 无 featuredImage 字段：补图后插入行
 
             # 搜图关键词：标题前 6 个实词（去掉介词冠词）
             title_m = re.search(r'^title:\s*"?([^"\n]+)"?$', raw, re.MULTILINE)
@@ -83,10 +84,17 @@ def main():
                     pass
 
             if url:
-                raw = re.sub(
-                    r'^(featuredImage:).*$', 
-                    lambda mm: f'{mm.group(1)} "{url}"' if 'unsplash' not in url else f'{mm.group(1)} "{url}"',
-                    raw, count=1, flags=re.MULTILINE)
+                if needs_insert:
+                    # 无 featuredImage 字段：插入到 frontmatter 的 rating 行后（无 rating 则 tags 行后）
+                    raw = re.sub(
+                        r'^(rating:.*|tags:.*)$',
+                        lambda mm: mm.group(0) + f'\nfeaturedImage: "{url}"',
+                        raw, count=1, flags=re.MULTILINE)
+                else:
+                    raw = re.sub(
+                        r'^(featuredImage:).*$',
+                        lambda mm: f'{mm.group(1)} "{url}"',
+                        raw, count=1, flags=re.MULTILINE)
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(raw)
                 fixed += 1

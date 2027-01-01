@@ -72,12 +72,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div className="flex flex-wrap items-center gap-4 text-sm">
                 <span>By {article.author}</span>
                 <span>•</span>
-                <span>{new Date(article.date).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric'
-                })}</span>
-                {/* 测评评分徽章（星级 + 分数 + 价格区间） */}
+                <span>
+                  <span className="text-white/60">Published </span>
+                  {new Date(article.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}
+                </span>
+                {/* 评分徽章（星级 + 分数 + 价格区间） */}
                 {typeof article.rating === 'number' && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-slate-900 font-bold shadow-sm">
                     <Star className="h-4 w-4 text-amber-500 fill-amber-500" />

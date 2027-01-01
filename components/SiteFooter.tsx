@@ -4,7 +4,6 @@
 
 import { SiteConfig } from '@/types/article';
 import Link from 'next/link';
-import { X, Rss } from 'lucide-react';
 
 interface SiteFooterProps {
   site: SiteConfig;
@@ -70,6 +69,11 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/how-we-test" className="text-white/70 hover:text-white transition-colors">
+                  How We Test
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-white/70 hover:text-white transition-colors">
                   Contact
                 </Link>
@@ -87,27 +91,28 @@ export function SiteFooter({ site }: SiteFooterProps) {
             </ul>
           </div>
 
-          {/* 关注我们 */}
+          {/* 内容入口 */}
           <div>
             <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
-              Follow Us
+              More
             </h3>
-            <div className="flex space-x-3">
-              <a
-                href="#"
-                className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
-                aria-label="X"
-              >
-                <X className="h-4.5 w-4.5" />
-              </a>
-              <a
-                href="/rss.xml"
-                className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
-                aria-label="RSS"
-              >
-                <Rss className="h-4.5 w-4.5" />
-              </a>
-            </div>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/rss.xml" className="text-white/70 hover:text-white transition-colors">
+                  RSS Feed
+                </Link>
+              </li>
+              <li>
+                <Link href="/how-we-test" className="text-white/70 hover:text-white transition-colors">
+                  Our Review Process
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-white/70 hover:text-white transition-colors">
+                  Tips &amp; Feedback
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 

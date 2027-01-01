@@ -1,5 +1,5 @@
 ---
-title: "How to Write a Logo Design Brief (That Gets Results)"
+title: "How to Write a Logo Design Brief (That Gets Results"
 slug: "how-to-write-logo-design-brief"
 excerpt: "The difference between a logo that takes three rounds and one that lands first time is usually the brief. The template, with the four questions every designer needs answered."
 category: "branding-guides"

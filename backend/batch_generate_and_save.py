@@ -144,6 +144,7 @@ Structure (clean Markdown, 1500-2000 words):
 Hard rules:
 - EVERGREEN content: do NOT mention any specific year, month, season, "latest" or current events
 - No dates, no model-year references, no "as of writing"
+- The H1 title must NOT contain any year (no "2026 Guide" style titles) and must NOT use the generic phrase "Product Review" — write a specific, natural title instead
 - Honest, specific and practical; write like you have hands-on experience with the products
 - Target {self.market} audience with realistic local pricing
 
@@ -242,6 +243,7 @@ Structure (clean Markdown, 1500-2000 words):
 Hard rules:
 - ORIGINAL content only (reference is for facts, not phrasing)
 - EVERGREEN: do NOT mention any specific year, month, season, "latest" or current events
+- The H1 title must NOT contain any year and must NOT use the generic phrase "Product Review"
 - Target {self.market} audience with realistic local pricing
 
 After the article, output these three lines (required, each on its own line):

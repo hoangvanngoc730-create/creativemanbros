@@ -23,7 +23,8 @@ export function ArticleCard({
   showAuthor = true,
   className = '',
 }: ArticleCardProps) {
-  const readingTime = Math.max(1, Math.ceil(article.content.length / 400));
+  // 英文阅读速度 ~220 wpm ≈ 5 字符/词 → 1100 字符/分钟（原 400 是中文口径，英文虚标 3-4 倍）
+  const readingTime = Math.min(15, Math.max(1, Math.ceil(article.content.length / 1100)));
   // 无配图或占位路径 → 统一占位封面（public/images/placeholder-cover.svg）
   const imgSrc = article.featuredImage && !article.featuredImage.startsWith('/images/')
     ? article.featuredImage
@@ -131,7 +132,7 @@ export function ArticleCardCompact({ article }: { article: Article }) {
           <div className="mt-1.5 flex items-center gap-2 text-xs text-slate-500">
             <span className="font-medium text-slate-600">{categoryName(article.category)}</span>
             <span aria-hidden="true">·</span>
-            <span>{Math.max(1, Math.ceil(article.content.length / 400))} min</span>
+            <span>{Math.min(15, Math.max(1, Math.ceil(article.content.length / 1100)))} min</span>
           </div>
         </div>
       </article>
